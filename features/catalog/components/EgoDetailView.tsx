@@ -14,7 +14,7 @@ import {
   SIN_ORDER,
 } from '@/lib/data/sinners'
 import EgoStageTabs from '@/features/catalog/components/EgoStageTabs'
-import { egoStages, egoSkillsAtStage, egoPassiveAtStage } from '../lib/ego-stages'
+import { egoStages, egoSkillsAtStage, egoPassivesAtStage } from '../lib/ego-stages'
 import SkillFrameBlock from '@/features/catalog/components/SkillFrameBlock'
 import SkillDescription from '@/features/catalog/components/SkillDescription'
 import { isUnbreakableCoinText } from '@/lib/identity/skill-description'
@@ -154,7 +154,7 @@ export default function EgoDetailView({ sinner, ego, embedded = false }: Props) 
   const [corrosionSelection, setCorSkillLevel] = useState(() => corrosionStages.at(-1) ?? 1)
   const skillLevel = normalStages.includes(normalSelection) ? normalSelection : normalStages.at(-1) ?? 1
   const corSkillLevel = corrosionStages.includes(corrosionSelection) ? corrosionSelection : corrosionStages.at(-1) ?? 1
-  const passive = egoPassiveAtStage(ego, skillLevel)
+  const passives = egoPassivesAtStage(ego, skillLevel)
   const keywordData = useKeywords()
   // The keywords of this E.G.O (its keyword list and what its own skills and passives reference): plain words of older text are searched among these.
   const ownTexts = useMemo(() => egoTexts(ego), [ego])
@@ -192,12 +192,7 @@ export default function EgoDetailView({ sinner, ego, embedded = false }: Props) 
   const currentSkills = egoSkillsAtStage(normalSkillList, skillLevel)
   const currentCorSkills = egoSkillsAtStage(corSkillList, corSkillLevel)
 
-  const passiveName = lang === 'en' ? passive.passive_name_en || passive.passive_name
-    : lang === 'ja' ? passive.passive_name_jp || passive.passive_name : passive.passive_name
-  const passiveDescription = lang === 'en' ? passive.passive_content_en || passive.passive_content
-    : lang === 'ja' ? passive.passive_content_jp || passive.passive_content : passive.passive_content
-  const stageFlavor = 'passive_flavor' in passive ? passive : null
-  const passiveFlavor = stageFlavor && (lang === 'en' ? stageFlavor.passive_flavor_en : lang === 'ja' ? stageFlavor.passive_flavor_jp : stageFlavor.passive_flavor)
+  const localText = (ko?: string | null, en?: string | null, jp?: string | null) => (lang === 'en' ? en : lang === 'ja' ? jp : null) || ko || ''
 
   return (
     <div className={embedded ? `${styles.page} ${styles.embedded}` : styles.page}>
@@ -299,12 +294,16 @@ export default function EgoDetailView({ sinner, ego, embedded = false }: Props) 
           )) : <p className={styles.empty}>{t('ego.noCorSkillData')}</p>}</div>
         </section>}
 
-        {passiveName && <section className={styles.passive} aria-labelledby="ego-passive">
+        {passives.length > 0 && <section className={styles.passive} aria-labelledby="ego-passive">
           <header className={styles.sectionHeading}><h2 id="ego-passive">{t('ego.passive')}</h2></header>
-          <div className={styles.passiveContent}>
-            <PassiveNameLabel as="h3">{passiveName}</PassiveNameLabel>
-            {(passiveDescription || passiveFlavor) && <SkillDescription description={passiveDescription ?? ''} accentColor="#c8900a" variant="detail" allowedKeywords={allowedKeywords} matchPlainKeywords flavorText={passiveFlavor} />}
-          </div>
+          {passives.map(passive => {
+            const description = localText(passive.description, passive.description_en, passive.description_jp)
+            const flavor = localText(passive.flavor, passive.flavor_en, passive.flavor_jp)
+            return <div key={passive.game_passive_id} className={styles.passiveContent}>
+              <PassiveNameLabel as="h3">{localText(passive.name, passive.name_en, passive.name_jp)}</PassiveNameLabel>
+              {(description || flavor) && <SkillDescription description={description} accentColor="#c8900a" variant="detail" allowedKeywords={allowedKeywords} matchPlainKeywords flavorText={flavor || null} />}
+            </div>
+          })}
         </section>}
       </div>
     </div>

@@ -42,6 +42,7 @@
 .skill + .skill { border-top: 1px solid #2e2417; }
 .skill:last-child { padding-bottom: 0; }
 .passiveContent { padding-top: 1rem; max-width: 75ch; }
+.passiveContent + .passiveContent { margin-top: 1.25rem; border-top: 1px solid #2e2417; }
 
 .empty { color: var(--text-muted); padding: 1.25rem 0; font-size: .875rem; }
 /* inside the E.G.O info window: the window gives the padding */

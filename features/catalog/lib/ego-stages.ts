@@ -1,5 +1,4 @@
 import type { EGO, EGOSkill } from '@/lib/types'
-import { closeGameText } from '@/lib/game-text/rich-text'
 
 export function egoStages(skills: EGOSkill[]): number[] {
   return [...new Set(skills.map(skill => skill.construeLevel))]
@@ -22,20 +21,20 @@ export function egoSkillsAtStage(skills: EGOSkill[], level: number): EGOSkill[] 
   })
 }
 
-export function egoPassiveAtStage(ego: EGO, stage: number) {
-  if (!ego.stage_passives) return ego
-  const current = ego.stage_passives.filter(passive => stage >= passive.min_stage && stage <= passive.max_stage)
-  // Game text closes its tags at the end of each string: close them before the next passive's text follows.
-  const joined = (texts: (string | null | undefined)[]) => texts.map(text => closeGameText(text ?? '')).join('\n\n')
-  return {
-    passive_name: current.map(p => p.name).join('\n\n'),
-    passive_content: joined(current.map(p => p.description)),
-    passive_name_en: current.map(p => p.name_en || p.name).join('\n\n'),
-    passive_content_en: joined(current.map(p => p.description_en || p.description)),
-    passive_name_jp: current.map(p => p.name_jp || p.name).join('\n\n'),
-    passive_content_jp: joined(current.map(p => p.description_jp || p.description)),
-    passive_flavor: current.map(p => p.flavor).filter(Boolean).join('\n\n') || null,
-    passive_flavor_en: current.map(p => p.flavor_en || p.flavor).filter(Boolean).join('\n\n') || null,
-    passive_flavor_jp: current.map(p => p.flavor_jp || p.flavor).filter(Boolean).join('\n\n') || null,
+/**
+ * The passives of one stage, one entry each: those of the E.G.O itself first (their number starts with its own), then one it
+ * shares with other E.G.O (a synergy passive). An E.G.O without rows by stage shows its one joined passive.
+ */
+export function egoPassivesAtStage(ego: EGO, stage: number): NonNullable<EGO['stage_passives']> {
+  if (!ego.stage_passives) {
+    return ego.passive_name ? [{
+      game_passive_id: 0, min_stage: 1, max_stage: 5,
+      name: ego.passive_name, name_en: ego.passive_name_en, name_jp: ego.passive_name_jp,
+      description: ego.passive_content ?? '', description_en: ego.passive_content_en, description_jp: ego.passive_content_jp,
+    }] : []
   }
+  const shared = (id: number) => Number(!String(id).startsWith(String(ego.game_id)))
+  return ego.stage_passives
+    .filter(passive => stage >= passive.min_stage && stage <= passive.max_stage)
+    .sort((a, b) => shared(a.game_passive_id) - shared(b.game_passive_id) || a.game_passive_id - b.game_passive_id)
 }
