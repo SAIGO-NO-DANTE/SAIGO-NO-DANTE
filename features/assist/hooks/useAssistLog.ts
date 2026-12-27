@@ -7,11 +7,7 @@ import type { useAssistCapture } from '@/features/assist/hooks/useAssistCapture'
 
 type Capture = ReturnType<typeof useAssistCapture>
 
-/**
- * What the screen reading reports, into the Assist's log (lib/vision/assist-log): the connection, the text reader's engine,
- * the scene, floors, and each acquisition, sale, fusion, formation and blessing read once. Both the run page and the
- * prescript terminal use it.
- */
+/** Log capture changes once per observation, even when a frame repeats a previous list. */
 export function useAssistLog(capture: Capture) {
   useEffect(() => { plog('capture', capture.status) }, [capture.status])
   useEffect(() => { if (capture.error) plog('capture-error', capture.error) }, [capture.error])

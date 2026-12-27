@@ -21,7 +21,7 @@ function fakeClient() {
 }
 
 describe('theme pack columns', () => {
-  it('are the list the planner, run, PiP preview, plan detail and prescript pages each wrote out', () => {
+  it('are the list the planner, run, PiP preview and plan detail pages each wrote out', () => {
     expect(THEME_COLUMNS).toBe('id, name, name_en, name_jp, ego_gift_ids, specific_ego_gift_ids, fixed_reward_gift_ids, image_url, difficulty, floor_info, name_color, name_segments')
   })
 })

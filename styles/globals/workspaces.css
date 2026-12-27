@@ -3,8 +3,6 @@
 html[data-with-admin-shell] :is(.site-navigation, .site-footer) { display: none; }
 /* Assist mode (setup and run) is a full-screen tool: its own header carries the way back. */
 html[data-with-assist-run] :is(.site-navigation, .site-footer) { display: none; }
-/* The Index prescript mode is the Index's own screen: its header carries the way back. */
-html[data-with-prescript] :is(.site-navigation, .site-footer) { display: none; }
 /* Support is a full-viewport chat; only its inner panes scroll and its list header links back to the site. */
 html[data-with-support-page] :is(.site-navigation, .site-footer) { display: none; }
 html[data-with-support-page], html[data-with-support-page] body { overflow: hidden; }
@@ -24,11 +22,8 @@ html[data-with-tool-screen] .site-footer { display: none; }
 html[data-with-mypage] :is(.site-navigation, .site-footer) { display: none; }
 /* Mirror Dungeon gift check mode: the gift list takes the whole screen and carries its own way out. */
 html[data-with-gift-check] :is(.site-navigation, .site-footer) { display: none; }
-/* Friend code writing page: an editor with its own way back; on desktop the whole line-up fits the viewport without scrolling. */
-html[data-with-friend-compose] :is(.site-navigation, .site-footer) { display: none; }
-@media (min-width: 64rem) { html[data-with-friend-compose], html[data-with-friend-compose] body { overflow: hidden; } }
 /* Skill motion: a full-screen viewer with its own way back; on desktop each column scrolls on its own and the page does not. */
 html[data-with-motion] :is(.site-navigation, .site-footer) { display: none; }
 @media (min-width: 64rem) { html[data-with-motion], html[data-with-motion] body { overflow: hidden; } }
 /* The page-end ad goes with the footer: no ad on a full-screen workspace, tool screen, login or error page (DESIGN.md "광고"). */
-html:is([data-with-admin-shell], [data-with-assist-run], [data-with-prescript], [data-with-support-page], [data-with-page-error], [data-with-tool-screen], [data-with-mypage], [data-with-gift-check], [data-with-friend-compose], [data-with-motion], [data-with-login-page]) .site-ad { display: none; }
+html:is([data-with-admin-shell], [data-with-assist-run], [data-with-support-page], [data-with-page-error], [data-with-tool-screen], [data-with-mypage], [data-with-gift-check], [data-with-motion], [data-with-login-page]) .site-ad { display: none; }

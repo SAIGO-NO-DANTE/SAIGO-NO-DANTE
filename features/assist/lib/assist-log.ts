@@ -1,10 +1,4 @@
-/**
- * The Assist's own log: what the screen reading saw and decided (connection, the text reader's engine, scenes, text reads,
- * floors, rooms, acquisitions, sales, fusions; on the prescript terminal its prescripts too), kept in this page's memory
- * only, the last LOG_MAX entries. The recognition settings' 로그 내보내기 saves it as one JSON file; F12 shows a short note
- * and `assist.*` commands (USER 2026-11-04: "설정으로 로그 내보내기, F12 누르면 나오면 좋을듯"). Nothing leaves the browser
- * unless the player saves the file.
- */
+/** Keep the last LOG_MAX observations in page memory until the player exports a snapshot. */
 interface LogEntry { at: number; kind: string; data?: unknown }
 
 export const LOG_MAX = 3000
@@ -25,19 +19,18 @@ export function plog(kind: string, data?: unknown, frequent = false) {
   if (frequent && !verbose) return
   entries.push({ at: Date.now(), kind, data })
   if (entries.length > LOG_MAX) entries.splice(0, entries.length - LOG_MAX)
-  if (verbose) console.info(`[prescript] ${kind}`, data ?? '')
+  if (verbose) console.info(`[assist] ${kind}`, data ?? '')
 }
 
 export const logEntries = (): LogEntry[] => entries.slice()
 export function clearLog() { entries.length = 0 }
 
-/** The export: the entries with the terminal's state when saved. */
+/** Include the run state at the time of the export. */
 export function logFile(state: unknown, now = Date.now()) {
   return { app: 'assist', exportedAt: new Date(now).toISOString(),
     userAgent: typeof navigator === 'undefined' ? '' : navigator.userAgent, state, entries: logEntries() }
 }
 
-/** Saves the export as prescript-log-<date>.json (a download the player asked for). */
 export function downloadLog(state: unknown) {
   const now = new Date()
   const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`

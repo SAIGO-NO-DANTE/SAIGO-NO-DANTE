@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { BLESSING_CONFIGS } from '@/features/planner/lib/blessing'
 import { BLESSING_COSTS, blessingSpent, readBlessingCards } from '@/features/assist/lib/blessing-screen'
-import { BLESSING_STARLIGHT_MAX } from '@/features/tools/lib/prescript'
 
 // A drawn Star Blessing screen at width x height (the 1920x1080 layout scaled by min(w/1920, h/1080), centred, under
 // `titleBar` white rows): black around the cards, every card's name in white, `taken` cards' left border lit, a level's
@@ -28,9 +27,9 @@ function screen(width: number, height: number, cards: { taken?: boolean; level?:
 }
 
 describe('the Star Blessing screen', () => {
-  it('costs as the planner lists them, ++ of all ten being the factor’s whole', () => {
+  it('matches the planner costs and spends 930 starlight with all ten cards at ++', () => {
     expect(BLESSING_COSTS).toEqual(BLESSING_CONFIGS.map(blessing => blessing.costs))
-    expect(BLESSING_STARLIGHT_MAX).toBe(BLESSING_COSTS.reduce((sum, costs) => sum + costs[2], 0))
+    expect(blessingSpent(Array(10).fill(3))).toBe(930)
   })
 
   it('reads a card as taken by its lit border, at the level its orange button shows; a level set on a card not taken counts nothing', () => {

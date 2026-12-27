@@ -14,9 +14,7 @@ vi.mock('@/lib/db/queries', () => ({ getLatestIdentities: async () => [] }))
 vi.mock('@/app/[lang]/login/LoginClient', () => ({ default: () => null }))
 vi.mock('@/app/[lang]/mypage/MypageClient', () => ({ default: () => null, MypageSkeleton: () => null }))
 vi.mock('@/app/[lang]/decks/[id]/edit/EditWrapper', () => ({ default: () => null }))
-vi.mock('@/app/[lang]/friends/_components/ComposeClient', () => ({ default: () => null }))
 vi.mock('@/app/[lang]/collection/_components/CollectionClient', () => ({ default: () => null }))
-vi.mock('@/app/[lang]/friends/_components/FriendsClient', () => ({ default: () => null }))
 vi.mock('@/app/[lang]/planner/PlannerClient', () => ({ default: () => null }))
 vi.mock('@/features/tools/components/RandomClient', () => ({ default: () => null }))
 vi.mock('@/features/admin/components/AdminNavigation', () => ({ default: () => null }))
@@ -37,12 +35,10 @@ describe('screens kept out of the index', () => {
     ['maintenance notice', () => import('@/app/[lang]/maintenance/layout')],
     ['offline fallback', () => import('@/app/[lang]/offline/page')],
     ['deck editing', () => import('@/app/[lang]/decks/[id]/edit/page')],
-    ['friend code writing', () => import('@/app/[lang]/friends/new/page')],
     ['admin', () => import('@/app/[lang]/admin/layout')],
     ['unknown address', () => import('@/app/[lang]/[...rest]/page')],
     ['404', () => import('@/app/[lang]/not-found')],
     ['collection', () => import('@/app/[lang]/collection/page')],
-    ['friend code board', () => import('@/app/[lang]/friends/page')],
     ['planner editor', () => import('@/app/[lang]/planner/page')],
     ['planner run', () => import('@/app/[lang]/planner/run/page')],
     ['random', () => import('@/app/[lang]/random/page')],

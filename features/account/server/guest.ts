@@ -25,9 +25,8 @@ function hmac(value: string) {
 
 export const guestKeyHash = (key: string) => hmac(key)
 
-export type GuestPinKind = GuestPostKind | 'friend'
 /** What is stored of a post's password: an HMAC bound to the post, so the same digits on two posts store two values. */
-export const guestPinHash = (kind: GuestPinKind, id: string, pin: string) => hmac(`pin:${kind}:${id}:${pin}`)
+export const guestPinHash = (kind: GuestPostKind, id: string, pin: string) => hmac(`pin:${kind}:${id}:${pin}`)
 
 /** The password of a new guest post in a request body: null when absent (screens from before it existed), false when malformed or too easy to guess. */
 export function guestPinOf(value: unknown): string | null | false {

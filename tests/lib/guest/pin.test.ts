@@ -5,7 +5,6 @@ vi.mock('@/lib/auth', () => ({ authOptions: {} }))
 
 import { cleanGuestPin, isGuestPin, isWeakGuestPin } from '@/lib/guest/key'
 import { guestPinHash, guestPinOf, recordGuestAuthorship, type Author } from '@/features/account/server/guest'
-import { friendAuthorColumns } from '@/features/friends/server/posts'
 
 const guest: Author = { kind: 'guest', keyHash: 'a'.repeat(64), tag: 'aaaa' }
 const user: Author = { kind: 'user', userId: 'u1', isAdmin: false, email: 'a@b.c' }
@@ -48,12 +47,5 @@ describe('guest post password', () => {
       { deck_id: 'd1', key_hash: guest.keyHash, pin_hash: guestPinHash('deck', 'd1', '4821') },
       { plan_id: 'p1', key_hash: guest.keyHash },
     ])
-  })
-
-  it('a new friend post of a guest carries its id and the hash made with it', () => {
-    const row = friendAuthorColumns(guest, '123456')
-    expect(row).toEqual({ id: expect.stringMatching(/^[0-9a-f-]{36}$/), key_hash: guest.keyHash, guest_tag: 'aaaa', pin_hash: guestPinHash('friend', (row as { id: string }).id, '123456') })
-    expect(friendAuthorColumns(guest, null)).toEqual({ key_hash: guest.keyHash, guest_tag: 'aaaa' })
-    expect(friendAuthorColumns(user, '123456')).toEqual({ user_id: 'u1' })
   })
 })

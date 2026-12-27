@@ -45,7 +45,7 @@ Playwright는 [설정](../playwright.config.ts)에 따라 기본적으로 개발
 
 컴파일 뒤 정적 페이지 생성 단계에서는 실제로 데이터를 읽는다. 환경 변수에 대체 문자열만 넣고 빈 DB를 연결하면 다음 단계에서 실패할 수 있다.
 
-- 공지와 스토리 상세는 `generateStaticParams`에 사용할 게시된 공지 ID와 스토리 챕터 ID가 필요하다. 언어별 공지와 스토리 맵의 `index.json` 및 해당 챕터를 확인한다.
+- 공지 상세의 `generateStaticParams`가 언어별로 게시된 공지 ID를 읽을 수 있는지 확인한다.
 - 키워드 화면에는 비어 있지 않은 `game_text_refs`가 필요하다. 커뮤니티 목록은 `discovery_counts_since`와 `discovery_recent_edits` 조회도 실행한다.
 - 로컬 데이터가 수정 전과 같게 보이면 읽는 주소와 Next.js의 빌드용 fetch 캐시를 확인한다. 검증을 위해 운영 데이터를 고치지 않는다.
 

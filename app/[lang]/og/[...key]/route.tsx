@@ -6,7 +6,6 @@ import { getCachedAnnouncements } from '@/lib/db/announcements'
 import { getLatestEGOs, getLatestIdentities, getSinnerById } from '@/lib/db/queries'
 import { getLocalizedName } from '@/lib/i18n/localize'
 import { OG_SECTIONS, type OgArt } from '@/lib/seo/og-cards'
-import { getStoryIndex, getStorySubchapter, pickText, STORY_MAP_BASE, type StoryIndexEntry } from '@/features/story/server'
 import { getIdentityPortraitUrl, getSinnerProfileUrl } from '@/lib/utils/images'
 import { isSupportedLang } from '@/lib/utils/og-image'
 import { findMotionSkill } from '@/features/motion'
@@ -17,10 +16,6 @@ type Card = Omit<Parameters<typeof renderOgPreview>[0], 'lang'>
 
 const SINNERS: Pick<Card, 'images' | 'layout'> = { layout: 'formation', images: SINNER_SLUGS.map(getSinnerProfileUrl) }
 
-const storyCover = (entry: StoryIndexEntry | undefined) => !entry ? ''
-  : entry.coverImg ? `${STORY_MAP_BASE}/cover/${entry.id}.webp`
-  : entry.cover ? `${STORY_MAP_BASE}/map/${entry.mapId}/${entry.cover[0]}_${entry.cover[1]}.webp` : ''
-
 async function art(kind: OgArt): Promise<Pick<Card, 'images' | 'layout'>> {
   if (kind === 'identities') {
     const latest = await getLatestIdentities(12)
@@ -30,10 +25,6 @@ async function art(kind: OgArt): Promise<Pick<Card, 'images' | 'layout'>> {
   if (kind === 'themepacks') {
     // Three packs whose art reads at a glance; the extreme ones are a red frame around Korean lettering.
     return { layout: 'posters', images: [1003, 1004, 1006].map(getThemePackCompositeImageUrl) }
-  }
-  if (kind === 'story') {
-    const newest = (await getStoryIndex()).filter(entry => (entry.coverImg || entry.cover) && !entry.hard && entry.sync == null).at(-1)
-    return { layout: 'portrait', images: [storyCover(newest)] }
   }
   return SINNERS
 }
@@ -51,15 +42,6 @@ async function resolve(lang: Lang, key: string[]): Promise<Card | null> {
     return {
       title: getLocalizedName({ name_kr: sinner.name_kr, name_en: sinner.name, name_jp: sinner.name_jp }, lang),
       label: OG_SECTIONS['/sinners'].title[lang], accent: SINNER_COLORS[id], images: [getSinnerProfileUrl(id)],
-    }
-  }
-  if (kind === 'story' && key.length === 2 && /^\d+$/.test(id)) {
-    const [sub, index] = await Promise.all([getStorySubchapter(Number(id)), getStoryIndex()])
-    if (!sub) return null
-    return {
-      title: pickText(sub.title, lang),
-      label: { ko: `${sub.number}장`, en: `Chapter ${sub.number}`, ja: `${sub.number}章` }[lang],
-      images: [storyCover(index.find(entry => entry.id === sub.id))],
     }
   }
   if (kind === 'announcements' && key.length === 2) {

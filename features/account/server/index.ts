@@ -3,7 +3,7 @@ export { allows, consumeApiKey, type KeyAccess } from './developer-access'
 export { createApiKey } from './developer-keys'
 export {
   authorColumns, authorRateKey, guestKeyFrom, guestKeyHash, guestPinHash, guestPinOf, ownsPost, recordGuestAuthorship, resolveAuthor,
-  type Author, type GuestPinKind,
+  type Author,
 } from './guest'
 export { RESOURCES, parseLang, presentCatalogItem, presentDeck, presentPlan, withLinks } from '../lib/partner-api'
 export { loadCatalog, loadCatalogItem, loadDeckDetail, loadPlanDetail } from './partner-data'

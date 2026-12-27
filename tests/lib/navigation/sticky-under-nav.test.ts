@@ -39,9 +39,4 @@ describe('bars that stick under the navbar', () => {
     expect(source('features/account/components/PlaygroundTab.tsx')).toContain('lg:top-[var(--nav-height)]')
     expect(source('features/planner/components/FinalGiftSection.tsx')).toContain("'calc(var(--nav-height, 4rem) + var(--planner-bar-h, 0rem))'")
   })
-
-  it('the story map bus rides by transform, not by left and top', () => {
-    expect(source('app/globals.css')).toContain('.story-bus { transition: transform .5s cubic-bezier(.22,1,.36,1); }')
-    expect(source('features/story/components/StoryMap.tsx')).toMatch(/className="story-bus[^"]*"\s*style=\{\{ left: 0, top: 0, transform: `translate\(/)
-  })
 })

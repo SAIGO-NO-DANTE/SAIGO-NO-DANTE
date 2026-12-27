@@ -49,7 +49,6 @@ const copy = {
     wrongPin: '비밀번호가 맞지 않아요.',
     pinLocked: '5번 틀려서 24시간 동안 잠겼어요.',
     noPin: '비밀번호가 없는 글이에요.',
-    noPost: '그 코드로 올린 익명 글이 없어요.',
     recoverFailed: '불러오지 못했어요.',
     claimed: (decks: number, plans: number) => `덱 ${decks}개, 플랜 ${plans}개를 옮겼어요.`,
     notice: (decks: number, plans: number) => `이 브라우저에 익명으로 올린 덱 ${decks}개, 플랜 ${plans}개가 있어요.`,
@@ -101,7 +100,6 @@ const copy = {
     wrongPin: 'Wrong password.',
     pinLocked: 'Locked for 24 hours after 5 wrong tries.',
     noPin: 'This post has no password.',
-    noPost: 'No anonymous post has that code.',
     recoverFailed: 'Could not load it.',
     claimed: (decks: number, plans: number) => `Moved ${decks} ${decks === 1 ? 'deck' : 'decks'} and ${plans} ${plans === 1 ? 'plan' : 'plans'}.`,
     notice: (decks: number, plans: number) => `This browser has ${decks} anonymous ${decks === 1 ? 'deck' : 'decks'} and ${plans} ${plans === 1 ? 'plan' : 'plans'}.`,
@@ -153,7 +151,6 @@ const copy = {
     wrongPin: 'パスワードが違います。',
     pinLocked: '5回間違えたため、24時間ロックされました。',
     noPin: 'パスワードのない投稿です。',
-    noPost: 'そのコードの匿名投稿はありません。',
     recoverFailed: '読み込めませんでした。',
     claimed: (decks: number, plans: number) => `デッキ${decks}件、プラン${plans}件を移しました。`,
     notice: (decks: number, plans: number) => `このブラウザに匿名のデッキ${decks}件、プラン${plans}件があります。`,
@@ -176,5 +173,5 @@ export function guestPinProblem(pin: string, locale: string) {
 /** Toast for a refused password recovery, by the code /api/guest/recover answers with. */
 export function guestRecoverMessage(code: string | undefined, locale: string) {
   const t = getGuestCopy(locale)
-  return ({ wrong_pin: t.wrongPin, pin_locked: t.pinLocked, no_pin: t.noPin, not_found: t.noPost } as Record<string, string>)[code ?? ''] ?? t.recoverFailed
+  return ({ wrong_pin: t.wrongPin, pin_locked: t.pinLocked, no_pin: t.noPin } as Record<string, string>)[code ?? ''] ?? t.recoverFailed
 }

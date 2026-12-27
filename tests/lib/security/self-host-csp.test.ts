@@ -40,6 +40,12 @@ it('no Vercel Analytics host is allowed', async () => {
   expect((await csp({})).join('; ')).not.toContain('vercel')
 })
 
+it('allows inline images without allowing fetches of data URLs', async () => {
+  const directives = await csp({ NODE_ENV: 'production' })
+  expect(directives.find(d => d.startsWith('img-src '))).toContain('data:')
+  expect(directives.find(d => d.startsWith('connect-src '))).not.toContain('data:')
+})
+
 it('the Cloudflare Web Analytics beacon may load and report', async () => {
   const directives = await csp({})
   expect(directives.find(d => d.startsWith('script-src'))).toContain('https://static.cloudflareinsights.com')

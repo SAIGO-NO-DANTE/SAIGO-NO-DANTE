@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, usePathname } from '@/lib/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { Flag, LayoutDashboard, MessageSquare, Megaphone, Users, Construction, ArrowUpRight, Menu, X, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+import { LayoutDashboard, MessageSquare, Megaphone, Users, Construction, ArrowUpRight, Menu, X, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import useSWR from 'swr'
 import Button from '@/components/ui/Button'
 import DanteLogo from '@/components/brand/DanteLogo'
@@ -33,7 +33,7 @@ export default function AdminNavigation() {
   }, [open])
   // Shares the dashboard's request: the two lists that can be waiting show their count.
   const { data: overview } = useSWR<{ queue: Record<string, number> }>('/api/admin/overview', (url: string) => fetch(url).then(r => (r.ok ? r.json() : Promise.reject(Error('overview')))))
-  const waiting: Record<string, number | undefined> = { '/admin/inquiries': overview?.queue.inquiries, '/admin/friends': overview?.queue.reports }
+  const waiting: Record<string, number | undefined> = { '/admin/inquiries': overview?.queue.inquiries }
   const visit = ko ? '사이트로' : ja ? 'サイトへ' : 'Visit site'
   const groups = [
     {
@@ -45,7 +45,6 @@ export default function AdminNavigation() {
       items: [
         { href: '/admin/inquiries', label: ko ? '문의함' : ja ? 'お問い合わせ' : 'Inbox', icon: MessageSquare },
         { href: '/admin/announcements', label: ko ? '공지 관리' : ja ? 'お知らせ管理' : 'Announcements', icon: Megaphone },
-        { href: '/admin/friends', label: ko ? '친구 코드 신고' : ja ? 'フレンドコード通報' : 'Friend code reports', icon: Flag },
       ],
     },
     {
