@@ -7,7 +7,7 @@ vi.mock('next-auth', () => ({ getServerSession: async () => ({ user: { email: 'a
 vi.mock('@/lib/auth', () => ({ authOptions: {} }))
 vi.mock('@/lib/supabase/find-or-create-user', () => ({ findOrCreateSupabaseUser: async () => 'user-1' }))
 vi.mock('@/lib/push/send', () => ({ pushForPost: async () => {} }))
-vi.mock('@/lib/audit', () => ({ writeAuditLog: async () => {} }))
+vi.mock('@/lib/server/audit', () => ({ writeAuditLog: async () => {} }))
 vi.mock('@/features/community/server', () => ({ saveSeriesChoice: async () => null, withPostAuthors: async (rows: unknown[]) => rows }))
 vi.mock('@/features/account/server', () => ({ authorColumns: () => ({}), authorRateKey: () => 'k', guestPinOf: () => null, recordGuestAuthorship: async () => null, resolveAuthor: async () => ({ response: new Response(null, { status: 401 }) }) }))
 vi.mock('@/lib/supabase/server', () => ({ createClient: async () => fakeDb() }))

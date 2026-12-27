@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Copy, EyeOff, LoaderCircle, Plus, Trash2 } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
-import { goToLogin } from "@/lib/auth-return";
+import { goToLogin } from "@/lib/auth/login-return";
 import { usageByDay } from "@/features/account/lib/api-reference";
 import { copyText, digits, field, goldButton, heading, panel, quietButton, useText, type KeyRow } from "./DeveloperUi";
 

@@ -6,7 +6,7 @@ import { Link } from '@/lib/i18n/navigation'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { Send } from 'lucide-react'
-import { showError } from '@/lib/toast'
+import { showError } from '@/lib/ui/toast'
 import CommentThread, { CommentReplyForm, type ThreadItem } from '@/components/ui/CommentThread'
 
 type Comment = {

@@ -5,7 +5,7 @@ import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import { Send } from 'lucide-react'
 import { Link } from '@/lib/i18n/navigation'
-import { showSuccess, showError } from '@/lib/toast'
+import { showSuccess, showError } from '@/lib/ui/toast'
 import { descendantIds } from '@/lib/community/comment-thread'
 import CommentThread, { CommentReplyForm, type ThreadItem } from '@/components/ui/CommentThread'
 

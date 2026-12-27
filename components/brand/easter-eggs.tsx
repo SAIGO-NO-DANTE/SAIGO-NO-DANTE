@@ -1,8 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useRef } from 'react'
-import { recordEgg, type EasterEgg } from '@/lib/easter-eggs'
-import { showSuccess } from '@/lib/toast'
+import { recordEgg, type EasterEgg } from '@/lib/fun/easter-eggs'
+import { showSuccess } from '@/lib/ui/toast'
 
 const FOUND = { ko: '이스터 에그를 발견했어요', en: 'You found an easter egg', ja: 'イースターエッグを見つけました' }
 

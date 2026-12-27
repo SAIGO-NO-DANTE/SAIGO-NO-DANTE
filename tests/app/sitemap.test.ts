@@ -49,7 +49,7 @@ describe('sitemap', () => {
     expect(entries.find(entry => entry.url.endsWith('/ko/terms'))?.lastModified).toBeUndefined()
   })
 
-  it('lists the planner, the news calendar and the friend code board, without changefreq or priority', async () => {
+  it('lists the news calendar and announcements, without changefreq or priority', async () => {
     const { default: sitemap } = await import('@/app/sitemap')
     const entries = await sitemap()
     const urls = entries.map(entry => entry.url)
@@ -66,7 +66,7 @@ describe('sitemap', () => {
     const { default: sitemap } = await import('@/app/sitemap')
     const urls = (await sitemap()).map(entry => entry.url)
 
-    for (const path of ['/collection', '/friends', '/planner', '/planner/run', '/random', '/login']) expect(urls).not.toContain(`https://saigo-no-dante.com/ko${path}`)
+    for (const path of ['/collection', '/story', '/friends', '/prescript', '/planner', '/planner/run', '/random', '/login']) expect(urls).not.toContain(`https://saigo-no-dante.com/ko${path}`)
     expect(urls).toContain('https://saigo-no-dante.com/ko/planner/community')
   })
 

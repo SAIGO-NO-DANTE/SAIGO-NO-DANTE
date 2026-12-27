@@ -1,0 +1,4 @@
+interface:
+  display_name: "최애의 관리자 · 데이터와 캐시"
+  short_description: "Supabase 조회, 스키마와 태그 캐시 변경을 추적합니다"
+  default_prompt: "$saigo-data 기프트 데이터가 바뀐 뒤 갱신할 캐시를 찾아 줘."

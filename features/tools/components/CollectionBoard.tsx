@@ -10,7 +10,7 @@ import { useKeywordData } from '@/components/providers/KeywordProvider'
 import { SIN_COLORS } from '@/lib/constants/sin'
 import { getSinnerLogoUrl } from '@/lib/utils/images'
 import { getLocalizedKeywordName, getLocalizedName } from '@/lib/i18n/localize'
-import type { CollectionData, EGOInfo, IdentityInfo } from '@/lib/collection'
+import type { CollectionData, EGOInfo, IdentityInfo } from '@/lib/account/collection'
 import type { SupportedLang } from '@/lib/i18n/types'
 import styles from './CollectionBoard.module.css'
 

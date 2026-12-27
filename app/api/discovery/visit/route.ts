@@ -4,9 +4,9 @@ import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { checkRequestRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { checkRequestRateLimit, rateLimitResponse } from "@/lib/server/rate-limit";
 import { discoveryUserId } from "@/features/community/server";
-import { isAllowedRequestOrigin } from "@/lib/request-origin";
+import { isAllowedRequestOrigin } from "@/lib/server/request-origin";
 const schema = z.object({
   kind: z.enum(["identity", "deck", "planner"]),
   id: z.string().uuid(),

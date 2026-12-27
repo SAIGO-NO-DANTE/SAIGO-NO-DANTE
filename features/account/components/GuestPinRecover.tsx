@@ -7,7 +7,7 @@ import BaseModal from '@/components/ui/BaseModal'
 import { recoverGuestPost } from '@/features/account/hooks/useGuestPosts'
 import { getGuestCopy, guestRecoverMessage } from '@/lib/guest/copy'
 import { isGuestPin } from '@/lib/guest/key'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import GuestPinInput from './GuestPinInput'
 
 /** "Edit with password" on a guest deck or plan this browser has no key for. */

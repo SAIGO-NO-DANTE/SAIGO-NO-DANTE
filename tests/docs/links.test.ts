@@ -14,10 +14,13 @@ function walk(dir: string, keep: (file: string) => boolean): string[] {
 }
 
 const isMarkdown = (file: string) => file.endsWith('.md')
+const SKILLS = walk('.agents/skills', file => file.endsWith('SKILL.md'))
 /** The documents people are told to read. */
 const GUIDES = [
   'README.md', 'CONTRIBUTING.md', 'DESIGN.md',
   ...walk('.github', isMarkdown),
+  ...walk('guides', isMarkdown),
+  ...walk('.agents/skills', isMarkdown),
 ].filter(file => existsSync(join(ROOT, file)))
 
 /** Relative link targets of a markdown file, without the #anchor or :line suffix. */
@@ -31,6 +34,13 @@ function relativeLinks(file: string): string[] {
 }
 
 describe('guide documents', () => {
+  it('lists each repository skill in the developer guide', () => {
+    const index = 'guides/README.md'
+    const links = relativeLinks(index).map(target => resolve(ROOT, dirname(index), target))
+    expect(SKILLS.length).toBeGreaterThan(0)
+    expect(SKILLS.filter(file => !links.includes(resolve(ROOT, file)))).toEqual([])
+  })
+
   it('relative links in the guide documents point at files that exist', () => {
     const broken = GUIDES.flatMap(file => relativeLinks(file)
       .filter(target => !existsSync(resolve(ROOT, dirname(file), target)))

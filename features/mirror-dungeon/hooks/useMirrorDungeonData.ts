@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo } from 'react'
-import { getRootEvents } from '@/lib/utils/event-catalog'
+import { getRootEvents } from '@/lib/mirror-dungeon/event-catalog'
 import type { SupportedLang } from '@/lib/i18n/types'
 import type { EgoGift, EgoGiftTheme, MdEvent, MdEventChoice, Recipe } from '../types'
 import {

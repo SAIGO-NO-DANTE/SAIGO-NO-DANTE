@@ -38,4 +38,4 @@ export type CommunityProfile = {
 };
 import type { DeckSummary } from "@/components/cards/DeckCard";
 import type { PlanSummary } from "@/components/cards/PlanCard";
-import type { EasterEgg } from "@/lib/easter-eggs";
+import type { EasterEgg } from "@/lib/fun/easter-eggs";

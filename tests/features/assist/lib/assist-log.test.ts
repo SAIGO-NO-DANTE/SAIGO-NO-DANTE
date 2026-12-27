@@ -1,8 +1,8 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { clearLog, isVerbose, LOG_MAX, logEntries, logFile, plog, setVerbose } from '@/features/assist/lib/assist-log'
 
 describe('the Assist log', () => {
-  afterEach(() => { clearLog(); setVerbose(false) })
+  afterEach(() => { clearLog(); setVerbose(false); vi.restoreAllMocks() })
 
   it('keeps the last LOG_MAX entries in order', () => {
     for (let i = 0; i < LOG_MAX + 5; i++) plog('scene', i)
@@ -13,12 +13,15 @@ describe('the Assist log', () => {
   })
 
   it('keeps frequent entries (the cursor) only while verbose', () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {})
     plog('cursor', [1, 2], true)
     expect(logEntries()).toHaveLength(0)
+    expect(info).not.toHaveBeenCalled()
     setVerbose(true)
     expect(isVerbose()).toBe(true)
     plog('cursor', [1, 2], true)
     expect(logEntries().map(entry => entry.kind)).toEqual(['cursor'])
+    expect(info).toHaveBeenCalledWith('[assist] cursor', [1, 2])
   })
 
   it('exports the entries with the state given', () => {

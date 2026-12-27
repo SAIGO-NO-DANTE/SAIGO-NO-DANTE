@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
 import type { MdEvent, MdEventChoice } from '@/features/mirror-dungeon/types'
 import { eventCheckSins, groupEventChoices, eventResultCondition } from '@/features/mirror-dungeon/lib/event-flow'
-import { getRootEvents } from '@/lib/utils/event-catalog'
-import { getEventOutcomes } from '@/lib/utils/event-outcomes'
+import { getRootEvents } from '@/lib/mirror-dungeon/event-catalog'
+import { getEventOutcomes } from '@/lib/mirror-dungeon/event-outcomes'
 it('keeps result variants under one option and distinguishes identically named options', () => {
   const rows = [
     { id: 1, option_index: 0, sort_order: 0, message: '같은 이름' },

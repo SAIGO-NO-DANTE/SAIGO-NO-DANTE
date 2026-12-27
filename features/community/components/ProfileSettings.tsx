@@ -4,7 +4,7 @@ import { useLocale } from 'next-intl'
 import Switch from '@/components/ui/Switch'
 import { getCommunityCopy } from '@/features/community/lib/copy'
 import type { CommunitySettings } from '@/features/community/lib/rules'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import { usePushSubscription } from '@/hooks/usePushSubscription'
 import styles from '@/styles/components/CommunityProfile.module.css'
 

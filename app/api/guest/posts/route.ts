@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { guestKeyFrom, guestKeyHash } from '@/features/account/server'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
 
 const headers = { 'Cache-Control': 'private, no-store' }
 

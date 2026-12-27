@@ -23,9 +23,9 @@ vi.mock('@/lib/supabase/find-or-create-user', () => ({ findOrCreateSupabaseUser:
 vi.mock('@/lib/auth', () => ({
   requireActiveUser: async () => ({ error: false, session: { user: { email: 'a@b.c', name: 'a', image: null } } }),
 }))
-vi.mock('@/lib/audit', () => ({ writeAuditLog: async () => {} }))
+vi.mock('@/lib/server/audit', () => ({ writeAuditLog: async () => {} }))
 vi.mock('@/lib/push/send', () => ({ pushForComment: async () => {} }))
-vi.mock('@/lib/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => new Response(null, { status: 429 }) }))
+vi.mock('@/lib/server/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => new Response(null, { status: 429 }) }))
 vi.mock('next/cache', () => ({ revalidateTag: vi.fn() }))
 vi.mock('next/server', async () => ({ ...(await vi.importActual<object>('next/server')), after: (fn: () => unknown) => { void fn() } }))
 

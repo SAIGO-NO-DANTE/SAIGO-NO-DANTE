@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import type { Notification } from '@/lib/notifications'
+import type { Notification } from '@/lib/account/notifications'
 
 // `pathname: null` stands for a route whose params are unknown while prerendering: reading it there never returns.
 const nav = vi.hoisted(() => ({ pathname: null as string | null }))
@@ -31,13 +31,13 @@ vi.mock('@/hooks/useSupportUnread', () => ({ useSupportUnread: () => auth.suppor
 vi.mock('@/hooks/useNotifications', () => ({
   useNotifications: (_on: boolean, onFresh: (fresh: Notification[]) => void) => { if (feed.fresh.length) onFresh(feed.fresh); return { ...feed, open: vi.fn() } },
 }))
-vi.mock('@/lib/toast', () => ({ toast: toasts }))
+vi.mock('@/lib/ui/toast', () => ({ toast: toasts }))
 vi.mock('@/components/brand/easter-eggs', () => ({ useTapEgg: () => () => {} }))
 vi.mock('next/dynamic', async () => {
   const { lazy } = await import('react')
   return { default: (loader: () => Promise<{ default: React.ComponentType }>) => lazy(loader) }
 })
-vi.mock('@/components/ui/SearchModal', async () => {
+vi.mock('@/components/search/SearchModal', async () => {
   await new Promise(() => {})
   return { default: () => null }
 })

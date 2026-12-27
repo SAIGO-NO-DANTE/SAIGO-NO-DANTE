@@ -23,7 +23,6 @@ const ALIASES: Record<string, string[]> = {
   '/keywords': ['버프', '디버프', '상태이상', 'Buff', 'Debuff'],
   '/decks': ['덱', '편성', 'Deck', '編成'],
   '/planner/community': ['플래너', '플랜', '공략', 'Plan'],
-  '/friends': ['친구', 'Friend'],
   '/collection': ['보유', '컬렉션'],
   '/meta': ['메타', '통계', '티어', '사용률', 'Meta', 'Tier'],
   '/tools/experience': ['경험치', '레벨', 'EXP'],

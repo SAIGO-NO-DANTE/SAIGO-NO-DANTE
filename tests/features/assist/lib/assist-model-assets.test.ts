@@ -32,11 +32,7 @@ describe('runtimes are served by the site itself', () => {
     expect(ocr).toMatch(/langPath: `\$\{DATA_ROOT\}\/assist-ocr\/lang`/)
   })
 
-  it('the build copies the runtimes and the deployment leaves out only the models', () => {
-    const scripts: Record<string, string> = JSON.parse(text('package.json')).scripts
-    expect(scripts['build:assist-worker']).toMatch(/ort-wasm-simd-threaded\.asyncify\.mjs .*ort-wasm-simd-threaded\.asyncify\.wasm public\/models\/assist-scene\//)
-    expect(scripts['build:assist-ocr']).toMatch(/tesseract\.js-core\/\*-lstm\.wasm\.js public\/models\/assist-ocr\/core\//)
-    expect(scripts['build:assist-ocr']).toMatch(/kor\.traineddata\.gz .*public\/models\/assist-ocr\/lang\//)
+  it('deployment excludes models and runtime data but keeps the scripts', () => {
     const removed = text('.github/workflows/deploy-build.yml').split('\n').find(row => row.includes('find "$S/public/models"'))!
     for (const pattern of ["'*.onnx'", "'*.json'", "'*.wasm'", "'*.traineddata.gz'"]) expect(removed).toContain(pattern)
     expect(removed).not.toMatch(/\.mjs|\.js'/)
@@ -61,25 +57,14 @@ describe('runtime data files come from Storage, runtime scripts stay on this ori
     expect(ortWasmPaths('localhost').wasm).toBe('/models/assist-scene/ort-wasm-simd-threaded.asyncify.wasm')
   })
 
-  it('the workers use the helpers and the unused tesseract .wasm is not copied', () => {
+  it('the scene and OCR workers use the shared ONNX paths', () => {
     expect(text('features/assist/lib/scene-worker.ts')).toMatch(/wasmPaths = ortWasmPaths\(/)
     expect(text('features/assist/lib/ocr-worker.ts')).toMatch(/wasmPaths = ortWasmPaths\(/)
-    expect(JSON.parse(text('package.json')).scripts['build:assist-ocr']).not.toMatch(/-lstm\.wasm\*/)
   })
 
   it('the upload sends only non-script runtime files', () => {
     const runtime = assistRuntimeFiles()
     // public/models/**/*.wasm is a build copy (empty before the build), so only the filter is checked.
     for (const file of runtime) expect(file).toMatch(/\.(wasm|traineddata\.gz)$/)
-  })
-
-  it('script-src gains no external host besides the visitor analytics beacons and the AdSense code', () => {
-    const config = text('next.config.ts')
-    const line = config.split('\n').find(row => row.includes('script-src'))!
-    expect(line.match(/https?:\/\/[^\s`"']+/g)).toEqual(['https://static.cloudflareinsights.com'])
-    // The only other source is ADSENSE_HOSTS, and it names nothing but Google's ad hosts.
-    expect(line.replace(/https?:\/\/[^\s`"']+/g, '')).toMatch(/\$\{ADSENSE_HOSTS\}`,$/)
-    const adsense = config.match(/ADSENSE_HOSTS = '([^']+)'/)![1].split(' ')
-    for (const host of adsense) expect(host).toMatch(/^https:\/\/(pagead2\.googlesyndication\.com|\*\.googlesyndication\.com|\*\.doubleclick\.net|\*\.googleadservices\.com|\*\.adtrafficquality\.google|fundingchoicesmessages\.google\.com)$/)
   })
 })

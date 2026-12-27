@@ -1,176 +1,32 @@
-
 import { notePreviewText } from '@/lib/notes/blocks'
 import { authorColumns, authorRateKey, guestPinOf, recordGuestAuthorship, resolveAuthor } from '@/features/account/server'
 import { NextRequest, NextResponse, after } from 'next/server'
 import { pushForPost } from '@/lib/push/send'
 import { revalidatePath, revalidateTag } from 'next/cache'
-import { saveSeriesChoice, withPostAuthors } from '@/features/community/server'
+import { saveSeriesChoice } from '@/features/community/server'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { insertDeckIdentities, normalizeUptie } from '@/features/decks'
 import { CACHE_TAGS } from '@/lib/constants/cache-tags'
-import { isUuid } from '@/lib/utils/uuid'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
-import { writeAuditLog } from '@/lib/audit'
+import { postLanguage } from '@/lib/api/board-params'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
+import { writeAuditLog } from '@/lib/server/audit'
 import { parseDeckMainKeywordsInput } from '@/lib/decks/keyword-rules'
-import {
-  DECK_LIST_FILTER_BASE_SELECT,
-  DEFAULT_PAGE_SIZE,
-  ADVANCED_FILTER_CANDIDATE_LIMIT,
-  DECK_LIST_FILTER_SELECT_WITH_SKILL_KEYWORDS,
-  DECK_LIST_FILTER_SELECT_LEGACY,
-  DECK_LIST_SELECT_WITH_SKILL_KEYWORDS,
-  DECK_LIST_SELECT_LEGACY,
-  type DeckListRow,
-  parseDeckLangFilter,
-  parseDeckMutationLang,
-  parseAdvancedDeckFilters,
-  parsePositiveIntegerParam,
-  parseOffsetParam,
-  isMissingDeckKeywordColumnError,
-  needsDeckFilterIndex,
-  deckMatchesAdvancedFilters,
-} from '@/features/decks/server'
-
-// Cards show the description as one line: send that line, not the whole note document (up to ~23KB a deck).
-function listResponse(request: NextRequest, decks: DeckListRow[]) {
-  const body = decks.map(deck => deck.description ? { ...deck, description: notePreviewText(deck.description) } : deck)
-  const signedIn = request.cookies.getAll().some(cookie => cookie.name.includes('session-token'))
-  return NextResponse.json(body, signedIn ? undefined : { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=30, stale-while-revalidate=120' } })
-}
+import { loadDeckList } from '@/features/decks/server'
 
 export async function GET(request: NextRequest) {
   try {
-    const supabase = await createClient()
-    const { searchParams } = new URL(request.url)
-    const sort = searchParams.get('sort') || 'latest'
-    const identityId = searchParams.get('identity_id')
-    const langResult = parseDeckLangFilter(searchParams.get('lang'))
-    if ('error' in langResult) {
-      return NextResponse.json({ error: langResult.error }, { status: 400 })
-    }
+    const db = await createClient()
+    const result = await loadDeckList(db, new URL(request.url).searchParams)
+    if ('error' in result) return NextResponse.json({ error: result.error }, { status: 400 })
 
-    const limitResult = parsePositiveIntegerParam(searchParams.get('limit'), DEFAULT_PAGE_SIZE, 'limit')
-    if ('error' in limitResult) {
-      return NextResponse.json({ error: limitResult.error }, { status: 400 })
-    }
-
-    const offsetResult = parseOffsetParam(searchParams.get('offset'))
-    if ('error' in offsetResult) {
-      return NextResponse.json({ error: offsetResult.error }, { status: 400 })
-    }
-
-    const advancedFiltersResult = parseAdvancedDeckFilters(searchParams)
-    if ('error' in advancedFiltersResult) {
-      return NextResponse.json({ error: advancedFiltersResult.error }, { status: 400 })
-    }
-
-    const { value: lang } = langResult
-    const { value: limit } = limitResult
-    const { value: offset } = offsetResult
-    const { value: advancedFilters, hasAdvancedFilters } = advancedFiltersResult
-
-    let deckIds: string[] | null = null
-    if (identityId) {
-      if (!isUuid(identityId)) return NextResponse.json({ error: 'identity_id가 올바르지 않습니다.' }, { status: 400 })
-      const { data: matches, error: matchesError } = await supabase
-        .schema('limbus')
-        .from('deck_identities')
-        .select('deck_id')
-        .eq('identity_id', identityId)
-
-      if (matchesError) {
-        console.error('[decks] database error', matchesError)
-        return NextResponse.json({ error: '요청을 처리하지 못했습니다. 다시 시도해주세요.' }, { status: 500 })
-      }
-
-      if (!matches || matches.length === 0) {
-        return listResponse(request, [])
-      }
-
-      deckIds = [...new Set(matches.map(m => m.deck_id))]
-    }
-
-    const buildQuery = (select: string, rangeStart?: number, rangeEnd?: number) => {
-      let query = supabase
-        .schema('limbus')
-        .from('decks')
-        .select(select)
-
-      query = sort === 'popular'
-        ? query
-          .order('vote_count', { ascending: false })
-          .order('created_at', { ascending: false })
-          .order('id', { ascending: false })
-        : query
-          .order('created_at', { ascending: false })
-          .order('id', { ascending: false })
-
-      if (deckIds) query = query.in('id', deckIds)
-      if (lang !== 'all') query = query.eq('lang', lang)
-      return typeof rangeStart === 'number' && typeof rangeEnd === 'number'
-        ? query.range(rangeStart, rangeEnd)
-        : query
-    }
-
-    const rangeStart = hasAdvancedFilters ? 0 : offset
-    const rangeEnd = hasAdvancedFilters ? ADVANCED_FILTER_CANDIDATE_LIMIT - 1 : offset + limit - 1
-    const needsIndex = hasAdvancedFilters && needsDeckFilterIndex(advancedFilters)
-    const candidateSelect = needsIndex
-      ? DECK_LIST_FILTER_SELECT_WITH_SKILL_KEYWORDS
-      : hasAdvancedFilters
-        ? DECK_LIST_FILTER_BASE_SELECT
-        : DECK_LIST_SELECT_WITH_SKILL_KEYWORDS
-    let { data, error } = await buildQuery(candidateSelect, rangeStart, rangeEnd)
-    if (isMissingDeckKeywordColumnError(error)) {
-      const legacySelect = needsIndex
-        ? DECK_LIST_FILTER_SELECT_LEGACY
-        : DECK_LIST_SELECT_LEGACY
-      const legacyResult = await buildQuery(legacySelect, rangeStart, rangeEnd)
-      data = legacyResult.data
-      error = legacyResult.error
-    }
-
-    if (error) {
-      console.error('[decks] database error', error)
-      return NextResponse.json({ error: '요청을 처리하지 못했습니다. 다시 시도해주세요.' }, { status: 500 })
-    }
-
-    // Authors are looked up once: for the candidates when the name search needs them, else only for the page that is returned.
-    const searchesAuthors = hasAdvancedFilters && advancedFilters.searchTermsLower.length > 0
-    const candidates = (data ?? []) as unknown as DeckListRow[]
-    const rows = !hasAdvancedFilters || searchesAuthors ? await withPostAuthors(candidates) : candidates
-    if (!hasAdvancedFilters) {
-      return listResponse(request, rows)
-    }
-
-    const pageIds = rows
-      .filter(deck => deckMatchesAdvancedFilters(deck, advancedFilters))
-      .slice(offset, offset + limit)
-      .map(deck => deck.id)
-
-    if (pageIds.length === 0) {
-      return listResponse(request, [])
-    }
-
-    let fullResult = await buildQuery(DECK_LIST_SELECT_WITH_SKILL_KEYWORDS)
-      .in('id', pageIds)
-    if (isMissingDeckKeywordColumnError(fullResult.error)) {
-      fullResult = await buildQuery(DECK_LIST_SELECT_LEGACY).in('id', pageIds)
-    }
-
-    if (fullResult.error) {
-      console.error('[decks] database error', fullResult.error)
-      return NextResponse.json({ error: '요청을 처리하지 못했습니다. 다시 시도해주세요.' }, { status: 500 })
-    }
-
-    const fullData = (fullResult.data ?? []) as unknown as DeckListRow[]
-    const authorsById = new Map(rows.map(deck => [deck.id, deck.profiles]))
-    const fullRows = searchesAuthors ? fullData.map(deck => ({ ...deck, profiles: authorsById.get(deck.id) ?? deck.profiles })) : await withPostAuthors(fullData)
-    const fullRowsById = new Map(fullRows.map(deck => [deck.id, deck]))
-    return listResponse(request, pageIds.map(id => fullRowsById.get(id)).filter((deck): deck is DeckListRow => Boolean(deck)))
+    // A list card only needs the first line of the note. Only anonymous responses are shared at the CDN.
+    const body = result.decks.map(deck => deck.description ? { ...deck, description: notePreviewText(deck.description) } : deck)
+    const signedIn = request.cookies.getAll().some(cookie => cookie.name.includes('session-token'))
+    if (signedIn) return NextResponse.json(body)
+    return NextResponse.json(body, { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=30, stale-while-revalidate=120' } })
   } catch (err: unknown) {
-    console.error('[decks] unexpected failure', err)
+    console.error('[decks] list:', err)
     return NextResponse.json({ error: '요청을 처리하지 못했습니다. 다시 시도해주세요.' }, { status: 500 })
   }
 }
@@ -206,7 +62,7 @@ export async function POST(request: NextRequest) {
     if ('error' in mainKeywordsResult) {
       return NextResponse.json({ error: mainKeywordsResult.error }, { status: 400 })
     }
-    const lang = parseDeckMutationLang(body?.lang, body?.locale)
+    const lang = postLanguage(body?.lang, body?.locale)
     // identitySlots: [{ identity_id, gacksung, slot_order }]
     // egoSlots: [{ ego_id, grade }]
 

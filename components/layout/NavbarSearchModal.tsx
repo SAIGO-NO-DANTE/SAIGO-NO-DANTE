@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic'
 import { useLocale } from 'next-intl'
 import { loadSearchIndex } from '@/hooks/useSearchIndex'
 
-const SearchModal = dynamic(() => import('@/components/ui/SearchModal'))
+const SearchModal = dynamic(() => import('@/components/search/SearchModal'))
 
 interface Props {
   open: boolean
@@ -39,7 +39,7 @@ export default function NavbarSearchModal({ open, preload, onClose }: Props) {
   useEffect(() => {
     if (!mounted) return
     let frame = 0
-    void import('@/components/ui/SearchModal').then(() => {
+    void import('@/components/search/SearchModal').then(() => {
       frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => setReady(true)) })
     })
     return () => cancelAnimationFrame(frame)

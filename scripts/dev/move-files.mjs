@@ -47,15 +47,22 @@ export function rewriteSources(renames, files, dirList = []) {
   const result = []
   for (const { path, source } of files) {
     const newPath = map.get(path) ?? path
-    const aliasStyle = ALIAS_OK(newPath)
-    const out = source.replace(TOKEN, (tok) => {
+    // Node가 읽는 파일 경로에는 번들러의 @/ 별칭을 쓸 수 없다.
+    const imports = new Set()
+    if (ALIAS_OK(newPath)) {
+      for (const match of source.matchAll(STATEMENT)) {
+        const spec = match[3] ?? match[5] ?? match[7]
+        imports.add(match.index + match[0].lastIndexOf(spec))
+      }
+    }
+    const out = source.replace(TOKEN, (tok, offset) => {
       const trail = /\.+$/.exec(tok)?.[0] ?? '' // 문장 끝 마침표
       const body = tok.slice(0, tok.length - trail.length)
-      return (rewriteToken(body) ?? body) + trail
+      return (rewriteToken(body, imports.has(offset)) ?? body) + trail
     })
     if (out !== source) result.push({ path: newPath, source: out })
 
-    function rewriteToken(body) {
+    function rewriteToken(body, aliasStyle) {
       if (body.startsWith('@/')) {
         const to = lookup(map, dirs, body.slice(2), true)
         return to && `@/${to}`
@@ -152,7 +159,7 @@ export function expandRenames(lines, tracked) {
 
 // ---- CLI -------------------------------------------------------------------
 
-const SCAN_DIRS = ['.github/', 'app/', 'components/', 'lib/', 'hooks/', 'features/', 'tests/', 'e2e/', 'scripts/', 'docs/']
+const SCAN_DIRS = ['.agents/skills/', '.github/', 'app/', 'components/', 'lib/', 'hooks/', 'features/', 'tests/', 'e2e/', 'scripts/', 'guides/']
 const ROOT_FILES = /^(?:README\.md|CONTRIBUTING\.md|DESIGN\.md|package\.json|next\.config\.ts|vitest\.config\.ts|proxy\.ts|instrumentation[^/]*\.ts)$/
 const SCAN_EXT = /\.(?:ts|tsx|mts|mjs|cjs|js|css|md|json|ya?ml)$/
 const NEVER = /^(?:node_modules\/)/
@@ -188,7 +195,12 @@ function run(argv) {
     if (existsSync(to)) problems.push(`새 경로에 이미 파일이 있습니다: ${to}`)
   }
 
-  const scanned = tracked.filter((f) => !NEVER.test(f) && SCAN_EXT.test(f) && (ROOT_FILES.test(f) || SCAN_DIRS.some((d) => f.startsWith(d)) || moved.has(f)))
+  // Ignore unrelated removals. A missing move source must still fail before any git mv.
+  const deleted = new Set(lsFiles('--deleted'))
+  for (const from of moved) {
+    if (deleted.has(from)) throw new Error(`옮길 파일이 삭제되었습니다: ${from}`)
+  }
+  const scanned = tracked.filter((f) => !deleted.has(f) && !NEVER.test(f) && SCAN_EXT.test(f) && (ROOT_FILES.test(f) || SCAN_DIRS.some((d) => f.startsWith(d)) || moved.has(f)))
   const files = scanned.map((path) => ({ path, source: readFileSync(path, 'utf8') }))
   const changed = rewriteSources(renames, files, dirs)
   const importers = externalImporters(renames, files)

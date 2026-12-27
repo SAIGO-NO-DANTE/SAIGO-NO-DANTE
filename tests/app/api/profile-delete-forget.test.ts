@@ -15,7 +15,7 @@ const { state, forget, admin } = vi.hoisted(() => {
 vi.mock('@sentry/nextjs', () => ({ captureException: () => {} }))
 vi.mock('@/features/community/server', () => ({ invalidateProfileDecks: async () => {} }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => admin }))
-vi.mock('@/lib/auth-account', () => ({
+vi.mock('@/lib/auth/account', () => ({
   requireAccount: async () => ({ error: false, session: { user: { email: 'gone@example.com' } }, admin, userId: 'u1' }),
 }))
 vi.mock('@/lib/supabase/find-or-create-user', () => ({ findOrCreateSupabaseUser: async () => 'u1', forgetSupabaseUser: forget }))

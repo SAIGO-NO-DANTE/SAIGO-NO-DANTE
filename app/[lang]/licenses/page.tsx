@@ -3,7 +3,7 @@ import { cacheLife } from 'next/cache'
 import { getTranslations } from 'next-intl/server'
 import { ExternalLink } from 'lucide-react'
 import PageHeader from '@/components/ui/PageHeader'
-import { LICENSES, type LicenseItem } from '@/lib/licenses'
+import { LICENSES, type LicenseItem } from '@/lib/legal/licenses'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {

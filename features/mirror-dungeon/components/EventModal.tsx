@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 import { X, ChevronDown, Check, Minus, ArrowUpRight, ArrowRight } from 'lucide-react'
 import styles from './EventModal.module.css'
-import { getEventOutcomes } from '@/lib/utils/event-outcomes'
+import { getEventOutcomes } from '@/lib/mirror-dungeon/event-outcomes'
 import BaseModal from '@/components/ui/BaseModal'
 import GiftCard from '@/features/mirror-dungeon/components/GiftCard'
 import QuietImage from '@/components/ui/QuietImage'

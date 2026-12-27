@@ -55,7 +55,7 @@ describe('ad slot', () => {
     expect(css).toMatch(/\.inlineUnit\s*\{[^}]*width:\s*300px[^}]*height:\s*250px/)
     expect(css).toMatch(/:has\(ins\[data-ad-status=["']?unfilled["']?\]\)[^{]*\{[^}]*display:\s*none/)
     const workspaces = source('styles/globals/workspaces.css')
-    for (const flag of ['admin-shell', 'assist-run', 'prescript', 'support-page', 'page-error', 'tool-screen', 'mypage', 'gift-check', 'friend-compose', 'motion', 'login-page'])
+    for (const flag of ['admin-shell', 'assist-run', 'support-page', 'page-error', 'tool-screen', 'mypage', 'gift-check', 'motion', 'login-page'])
       expect(workspaces, flag).toMatch(new RegExp(`\\[data-with-${flag}\\][^{]*\\.site-ad`))
   })
 
@@ -254,9 +254,9 @@ describe('ad slot', () => {
   })
 
   it('leaves editors, assist, tools, account, admin, legal and error pages without an ad', () => {
-    for (const path of ['/ko/decks/new', '/en/decks/abc/edit', '/ko/planner', '/ko/planner/run', '/ko/friends/new', '/ko/login',
+    for (const path of ['/ko/decks/new', '/en/decks/abc/edit', '/ko/planner', '/ko/planner/run', '/ko/login',
       '/ja/mypage', '/ko/admin/users', '/ko/support', '/ko/terms', '/ko/privacy', '/ko/maintenance', '/ko/tools/damage',
-      '/ko/random', '/ko/prescript/ranking', '/ko/motion/skills/watch', '/ko/sinners', '/en/sinners/', '/ko/collection', '/ko/users/abc'])
+      '/ko/random', '/ko/motion/skills/watch', '/ko/sinners', '/en/sinners/', '/ko/collection', '/ko/users/abc'])
       expect(isAdFreePath(path), path).toBe(true)
     expect(isAdFreePath(null)).toBe(true)
     for (const path of ['/ko', '/en', '/ko/decks', '/ko/decks/abc', '/ko/planner/community', '/ko/planner/community/abc',

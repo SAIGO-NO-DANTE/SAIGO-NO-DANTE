@@ -26,7 +26,7 @@ export function useGuestPosts(enabled = true) {
   return { key, keyRead, reloadKey, posts }
 }
 
-type GuestRecoverTarget = { kind: 'deck' | 'plan'; id: string } | { kind: 'support' | 'want'; code: string }
+type GuestRecoverTarget = { kind: 'deck' | 'plan'; id: string }
 
 /**
  * Proves a guest post is this visitor's with its password; this browser's key (made if there is none) owns it afterwards.

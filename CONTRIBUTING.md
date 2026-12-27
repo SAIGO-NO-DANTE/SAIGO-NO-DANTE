@@ -4,7 +4,7 @@
 
 ## 시작하기
 
-설치와 실행, 명령 목록은 [README.md](README.md)의 "빠르게 시작하기"에 있다. 환경 변수는 `.env.example`을 본다.
+설치와 실행, 명령 목록은 [로컬 실행과 검증](guides/development.md)에 있다. 새 기능은 [폴더와 의존 방향](guides/architecture.md)에서 기존 소유 코드를 먼저 찾는다. Codex에서 쓸 수 있는 [프로젝트 스킬](guides/README.md)도 작업별로 정리했다.
 
 ## 작업 순서
 

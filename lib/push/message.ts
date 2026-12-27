@@ -1,7 +1,7 @@
 import ko from '@/messages/ko.json'
 import en from '@/messages/en.json'
 import ja from '@/messages/ja.json'
-import { toNotification, type Notification } from '@/lib/notifications'
+import { toNotification, type Notification } from '@/lib/account/notifications'
 
 export type PushLang = 'ko' | 'en' | 'ja'
 /** One notification for one person, before it is written in a subscription's language. */

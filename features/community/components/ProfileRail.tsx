@@ -9,7 +9,7 @@ import { getCommunityCopy } from '@/features/community/lib/copy'
 import { ACHIEVEMENT_COPY, nextPointsBadge } from '@/features/community/lib/achievements'
 import type { CommunityProfile } from '@/features/community/lib/rules'
 import { FollowSummary } from '@/features/community/components/Follows'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import styles from '@/styles/components/CommunityProfile.module.css'
 
 const STATS = ['deck', 'plan', 'like', 'contribution'] as const

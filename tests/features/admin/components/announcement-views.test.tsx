@@ -13,7 +13,7 @@ vi.mock('@/lib/i18n/navigation', () => ({ Link: ({ href, children, ...rest }: { 
 
 import AnnouncementList from '@/features/admin/components/AnnouncementList'
 import AnnouncementBanner from '@/app/[lang]/(home)/_components/AnnouncementBanner'
-import type { AnnouncementPreview } from '@/lib/announcements'
+import type { AnnouncementPreview } from '@/lib/community/announcements'
 
 const item = (id: string, extra: Partial<AnnouncementPreview> = {}): AnnouncementPreview => ({
   id, title: `제목 ${id}`, created_at: '2026-10-21T09:00:00Z', pinned: false, cover: null, excerpt: `앞부분 ${id}`, ...extra,

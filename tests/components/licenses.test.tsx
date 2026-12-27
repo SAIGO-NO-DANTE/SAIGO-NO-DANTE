@@ -27,7 +27,7 @@ it('the footer links the licenses page, labelled in the page language', async ()
 })
 
 it('the licenses page names each font and the Spine runtime with its holder and license, linked to the license text', async () => {
-  const { LICENSES } = await import('@/lib/licenses')
+  const { LICENSES } = await import('@/lib/legal/licenses')
   const { default: LicensesPage } = await import('@/app/[lang]/licenses/page')
   const names = LICENSES.flatMap(group => group.items.map(item => item.name))
   for (const name of ['Pretendard', 'M PLUS 1p', 'Corporate Logo', 'Noto Sans Mono', 'Paperlogy', 'Bebas Kai', 'Mikodacs', 'KOTRA Bold', 'S-Core Dream', 'Excelsior Sans', 'Perfect DOS VGA 437', 'Spine Runtimes']) expect(names).toContain(name)

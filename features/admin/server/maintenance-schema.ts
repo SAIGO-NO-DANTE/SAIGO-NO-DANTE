@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 const instant = z.string().datetime({ offset: true }).nullable().default(null)
 
-// Request validation for the admin maintenance API (kept out of lib/maintenance so the proxy does not load zod).
+// Request validation for the admin maintenance API (kept out of lib/navigation/maintenance so the proxy does not load zod).
 export const maintenanceSchema = z
   .object({
     path: z.string().trim().regex(/^\/[A-Za-z0-9/_-]*$/, '경로는 /로 시작해야 합니다.').max(120),

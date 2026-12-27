@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Plus, Eye, PenLine, Trash2, Pin, Megaphone } from 'lucide-react'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import dynamic from 'next/dynamic'
 import ConfirmModal from '@/components/ui/ConfirmModal'
 import Button from '@/components/ui/Button'
@@ -13,7 +13,7 @@ import {
   type RichNode,
   plainAnnouncementDocument,
   announcementText,
-} from '@/lib/announcements'
+} from '@/lib/community/announcements'
 const AnnouncementEditor = dynamic(
   () => import('@/features/admin/components/AnnouncementEditor'),
   { ssr: false },

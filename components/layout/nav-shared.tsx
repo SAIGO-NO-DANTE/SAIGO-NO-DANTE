@@ -3,7 +3,6 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
 import type { TranslationKey } from '@/lib/i18n/translations'
-import { prescriptModeOn } from '@/lib/fun/prescript-flag'
 
 export const NAV_GROUPS: { labelKey: string; items: { href: string; labelKey: string }[] }[] = [
   {
@@ -12,7 +11,6 @@ export const NAV_GROUPS: { labelKey: string; items: { href: string; labelKey: st
       { href: '/sinners',        labelKey: 'nav.sinners' },
       { href: '/mirror-dungeon', labelKey: 'nav.db.mirrorDungeon' },
       { href: '/keywords',       labelKey: 'nav.db.keywords' },
-      { href: '/story',          labelKey: 'nav.db.story' },
     ],
   },
   {
@@ -20,7 +18,6 @@ export const NAV_GROUPS: { labelKey: string; items: { href: string; labelKey: st
     items: [
       { href: '/decks',               labelKey: 'nav.decks' },
       { href: '/planner/community',   labelKey: 'nav.community.planner' },
-      { href: '/friends',             labelKey: 'nav.community.friends' },
       { href: '/collection',          labelKey: 'nav.community.collection' },
     ],
   },
@@ -45,8 +42,6 @@ export const NAV_GROUPS: { labelKey: string; items: { href: string; labelKey: st
     labelKey: 'nav.fun.title',
     items: [
       { href: '/random', labelKey: 'nav.fun.random' },
-      // on hold: development only unless NEXT_PUBLIC_PRESCRIPT_MODE=1 (lib/fun/prescript-flag)
-      ...(prescriptModeOn() ? [{ href: '/prescript', labelKey: 'nav.fun.prescript' }] : []),
     ],
   },
 ]

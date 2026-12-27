@@ -11,7 +11,7 @@ import {
   statusOnReopen,
   supportMessageSchema,
   type Inquiry,
-} from '@/lib/support'
+} from '@/lib/community/support'
 type Params = { params: Promise<{ id: string }> }
 async function adminThread({ params }: Params) {
   const auth = await requireAdmin()

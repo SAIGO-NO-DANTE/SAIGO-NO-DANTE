@@ -55,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   )
 
   // Left out: pages kept out of the index (login, my page, writing and editing screens, and the personal or crawler-empty
-  // /collection, /friends, /planner editor, /planner/run, /random) and /decks/new, /developers, which are not decided yet.
+  // /collection, /planner editor, /planner/run, /random) and /decks/new, /developers, which are not decided yet.
   return [
     entry('/', gameDataDate),
     entry('/sinners', gameDataDate),

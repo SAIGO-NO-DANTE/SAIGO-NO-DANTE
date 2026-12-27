@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useSession } from 'next-auth/react'
 import { X } from 'lucide-react'
 import BaseModal from '@/components/ui/BaseModal'
-import { showError } from '@/lib/toast'
+import { showError } from '@/lib/ui/toast'
 
 type Row = { id: string; title: string; created_at: string }
 

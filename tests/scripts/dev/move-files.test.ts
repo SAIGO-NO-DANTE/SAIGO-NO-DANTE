@@ -48,6 +48,15 @@ describe('rewriteSources', () => {
     )
   })
 
+  it('keeps filesystem reads relative to a moved test file', () => {
+    const [out] = rewrite('tests/gizmo.test.ts', [
+      "import { guide } from '../lib/gizmo/guide'",
+      "const sql = readFileSync(resolve(__dirname, '../supabase/demo.sql'), 'utf8')",
+    ].join('\n'), [['tests/gizmo.test.ts', 'tests/lib/gizmo.test.ts']])
+    expect(out.source).toContain("from '@/lib/gizmo/guide'")
+    expect(out.source).toContain("resolve(__dirname, '../../supabase/demo.sql')")
+  })
+
   it('keeps a relative import relative when both files move into the same folder', () => {
     const pair: Array<[string, string]> = [
       ['app/[lang]/gizmo/new/Compose.tsx', 'app/[lang]/gizmo/_components/Compose.tsx'],
@@ -278,6 +287,23 @@ describe('CLI', () => {
     expect(readFileSync(join(root, 'features/gizmo/lib/guide.ts'), 'utf8')).toBe('export const guide = 1\n')
     expect(readFileSync(join(root, 'app/page.tsx'), 'utf8')).toBe("import { guide } from '@/features/gizmo/lib/guide'\n")
     expect(git(root, 'status', '--short').stdout).toContain('R  lib/gizmo/guide.ts -> features/gizmo/lib/guide.ts')
+  })
+
+  it('updates guide and skill links even with an unrelated deletion in progress', () => {
+    const root = repo()
+    const guide = 'guides/example.md'
+    const skill = '.agents/skills/example/SKILL.md'
+    put(root, guide, '[guide](../lib/gizmo/guide.ts)\n')
+    put(root, skill, '[guide](../../../lib/gizmo/guide.ts)\n')
+    put(root, 'app/old.ts', 'export const old = true\n')
+    git(root, 'add', guide, skill, 'app/old.ts')
+    rmSync(join(root, 'app/old.ts'))
+    const result = run(root, 'map.txt', '--write')
+    expect(result.status, result.stderr).toBe(0)
+    for (const file of [guide, skill]) {
+      expect(readFileSync(join(root, file), 'utf8')).toContain('/features/gizmo/lib/guide.ts)')
+    }
+    expect(existsSync(join(root, 'app/old.ts'))).toBe(false)
   })
 
   it('also scans package.json and .github workflows', () => {

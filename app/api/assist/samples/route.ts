@@ -1,6 +1,6 @@
 import { after, NextResponse } from 'next/server'
 import { randomUUID } from 'node:crypto'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { toJson } from '@/lib/supabase/json'
 import { fail } from '@/lib/api/respond'

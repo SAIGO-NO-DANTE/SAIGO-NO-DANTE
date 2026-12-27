@@ -30,9 +30,10 @@
 |---|---|
 | **도감** | 수감자·인격·E.G.O, 스킬과 패시브(동기화 단계별), 키워드, 스킬 모션 |
 | **거울 던전** | E.G.O 기프트·조합식·테마팩·이벤트, 기프트 체크 모드 |
+| **소식** | 월별 소식 캘린더 |
 | **덱 · 플래너** | 덱 작성과 공유, 거울 던전 공략 플랜, 노트 편집기, 추천과 분석 |
-| **커뮤니티** | 덱·플랜 게시판, 시리즈, 친구 코드, 공개 프로필, 댓글 알림 |
-| **도구** | 메타 분석, 보유 현황, 랜덤 편성, 피해량·경험치·광기 계산기, 어시스트 모드(화면 인식) |
+| **커뮤니티** | 덱·플랜 게시판, 시리즈, 공개 프로필, 댓글 알림 |
+| **도구** | 메타 분석, 보유 현황, 랜덤 편성, 합·피해량·경험치·광기 계산기, 어시스트 모드(화면 인식) |
 | **운영** | 공지(팝업·Discord), 문의, 관리자 화면, 개발자 API(`/api/v1`) |
 
 ## 화면
@@ -75,12 +76,14 @@ npm run dev                  # http://localhost:3000
 | `npm test` | 단위 테스트(Vitest) |
 | `npm run typecheck` | 타입 검사 |
 | `npm run build` | 배포용 빌드(어시스트 워커 포함) |
-| `npx playwright test` | E2E(배포용 빌드를 `next start`로 띄운 뒤) |
+| `npx playwright test` | E2E. 기본 설정은 개발 서버를 실행하고 로컬에 같은 주소의 서버가 있으면 재사용 |
 | `npm run audit:data` | 게임 데이터 무결성 검사 |
 
 ## 폴더 구조
 
 ```text
+.agents/skills/     작업별 Codex 스킬
+guides/             로컬 실행, 폴더 설계와 검증 안내
 app/[lang]/        공개 페이지(ko/en/ja): 조회와 화면 조합
 app/api/           API 라우트: 요청·인증·입력 검증
 features/          기능별 코드(컴포넌트, 계산, 서버 조회, 테스트는 tests/ 아래)
@@ -101,10 +104,11 @@ deploy/server/     서버 배포 스크립트
 
 | 문서 | 내용 |
 |---|---|
+| [개발 가이드](guides/README.md) | 처음 실행하기, 기능별 코드 위치, 작업별 스킬과 검증 방법 |
 | [기여 방법](CONTRIBUTING.md) | 브랜치, 계획, 테스트, 커밋, PR, 병합 확인 |
 | [디자인 기준](DESIGN.md) | 색, 글꼴, 게임 에셋, 공용 컴포넌트, 움직임 |
 
-게임 데이터를 DB·Storage에 반영하는 동기화 코드는 추출 도구 저장소([limbus-asset-extractor](https://github.com/INIRU/limbus-asset-extractor))의 `site-sync/`에 있습니다.
+게임 데이터를 DB·Storage에 반영하는 동기화 코드는 추출 도구 저장소([limbus-asset-extractor](https://github.com/SAIGO-NO-DANTE/limbus-asset-extractor))의 `site-sync/`에 있습니다.
 
 ## 알아 두기
 

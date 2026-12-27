@@ -8,8 +8,8 @@ vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(m
 vi.mock('swr', () => ({ default: (key: string | null) => ({ data: key ? m.data : undefined, mutate: async () => {}, isLoading: false }) }))
 vi.mock('@/lib/i18n/navigation', () => ({ Link: 'a', useRouter: () => ({ replace: () => {} }) }))
 vi.mock('@/hooks/useHtmlFlag', () => ({ useHtmlFlag: () => {} }))
-vi.mock('@/lib/auth-return', () => ({ goToLogin: () => {} }))
-vi.mock('@/lib/toast', () => ({ showSuccess: () => {}, showError: () => {} }))
+vi.mock('@/lib/auth/login-return', () => ({ goToLogin: () => {} }))
+vi.mock('@/lib/ui/toast', () => ({ showSuccess: () => {}, showError: () => {} }))
 
 import DeveloperConsole from '@/features/account/components/DeveloperConsole'
 import { usageByDay } from '@/features/account/lib/api-reference'

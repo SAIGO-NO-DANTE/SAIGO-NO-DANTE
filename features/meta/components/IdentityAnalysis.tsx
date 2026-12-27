@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { smoothTransition } from '@/lib/animations'
+import { smoothTransition } from '@/lib/ui/animations'
 import { getIdentityProfileUrl } from '@/lib/utils/images'
 import { useMemo, useState } from 'react'
 import styles from '@/styles/components/MetaAnalysis.module.css'

@@ -1,5 +1,5 @@
 import { after, NextResponse } from 'next/server'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { toJson } from '@/lib/supabase/json'
 import { parseAssistReport } from '@/features/assist'

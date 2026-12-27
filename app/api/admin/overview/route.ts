@@ -17,9 +17,8 @@ export async function GET() {
   const ago = (hours: number) => new Date(now - hours * 36e5).toISOString()
   const count = <Table extends keyof Database['limbus']['Tables']>(table: Table) => db.from(table).select('*', { count: 'exact', head: true })
 
-  const [open, reports, drafts, maintenance, users, seenDay, seenWeek, decks, plans, joined, newDecks, newPlans, recent, ...visits] = await Promise.all([
+  const [open, drafts, maintenance, users, seenDay, seenWeek, decks, plans, joined, newDecks, newPlans, recent, ...visits] = await Promise.all([
     count('inquiries').eq('status', 'open'),
-    db.from('friend_reports').select('post_id'),
     count('announcements').eq('published', false),
     count('site_maintenance').eq('is_active', true),
     count('profiles'),
@@ -33,7 +32,7 @@ export async function GET() {
     db.from('inquiries').select('id, title, status, category, last_message_at, created_at').order('last_message_at', { ascending: false, nullsFirst: false }).limit(6),
     ...days.map(day => count('discovery_visits').eq('day', day)),
   ])
-  if ([open, reports, drafts, maintenance, users, seenDay, seenWeek, decks, plans, joined, newDecks, newPlans, recent, ...visits].some(r => r.error))
+  if ([open, drafts, maintenance, users, seenDay, seenWeek, decks, plans, joined, newDecks, newPlans, recent, ...visits].some(r => r.error))
     return NextResponse.json({ error: 'unavailable' }, { status: 500 })
 
   const perDay = (rows: { created_at: string | null }[] | null) => tallyByDay(days, (rows ?? []) as { created_at: string }[])
@@ -41,7 +40,6 @@ export async function GET() {
   return NextResponse.json({
     queue: {
       inquiries: open.count ?? 0,
-      reports: new Set((reports.data ?? []).map(r => r.post_id)).size,
       drafts: drafts.count ?? 0,
       maintenance: maintenance.count ?? 0,
     },

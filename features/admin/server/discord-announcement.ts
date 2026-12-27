@@ -1,4 +1,4 @@
-import type { RichNode } from '@/lib/announcements'
+import type { RichNode } from '@/lib/community/announcements'
 import { SITE_URL } from '@/lib/utils/og-image'
 
 // Components V2 limits: 40 components per message (the container counts), 4000 characters of text in total.

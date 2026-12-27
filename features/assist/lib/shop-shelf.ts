@@ -60,7 +60,7 @@ export const SHOP_SOLD_MIN = 0.05
 export interface ShopSlotRead { index: number; blank: boolean; sold: boolean; read: FusionSlotRead }
 export interface ShopShelf { slots: ShopSlotRead[]; observedAt: number }
 
-/** A slot read the shop's prescripts can rely on: the classifier's strong-read bar (0.85, lead 0.25). */
+/** Keep only confident, non-empty shelf reads in the Assist log. */
 export function shelfGift(slot: ShopSlotRead): string | null {
   const read = slot.read
   return !slot.blank && read && 'id' in read && isStrongRead(read) ? read.id : null

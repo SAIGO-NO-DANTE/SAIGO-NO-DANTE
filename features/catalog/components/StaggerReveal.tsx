@@ -4,7 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
 import { Children } from 'react'
 import type { HTMLMotionProps } from 'motion/react'
-import { staggerContainer, staggerItem } from '@/lib/animations'
+import { staggerContainer, staggerItem } from '@/lib/ui/animations'
 
 type MotionTag = 'div' | 'section' | 'article' | 'ul' | 'ol' | 'aside'
 
@@ -26,7 +26,7 @@ interface StaggerRevealProps extends Omit<HTMLMotionProps<'div'>, 'variants' | '
  * the timing of child animations via Motion's stagger mechanism.
  *
  * Usage:
- *   import { staggerItem } from '@/lib/animations'
+ *   import { staggerItem } from '@/lib/ui/animations'
  *
  *   <StaggerReveal className="grid grid-cols-3 gap-4">
  *     {items.map(item => (

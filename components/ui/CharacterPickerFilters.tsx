@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { RotateCcw, SlidersHorizontal } from 'lucide-react'
-import SearchBox, { type SuggestGroup } from '@/components/ui/SearchBox'
+import SearchBox, { type SuggestGroup } from '@/components/search/SearchBox'
 import { getSinnerLogoUrl, getEgoGradeBannerUrl } from '@/lib/utils/images'
 import { RARITY_ICON_MAP } from '@/lib/constants/game'
 import './character-picker.css'

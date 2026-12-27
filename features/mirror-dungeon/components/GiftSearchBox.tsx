@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import SearchBox, { SuggestCut, SuggestRow, nameMarks, type SuggestGroup } from '@/components/ui/SearchBox'
+import SearchBox, { SuggestCut, SuggestRow, nameMarks, type SuggestGroup } from '@/components/search/SearchBox'
 import type { IndexEntry } from '@/lib/search/engine'
 import { translations } from '@/lib/i18n/translations'
 import type { SupportedLang } from '@/lib/i18n/types'

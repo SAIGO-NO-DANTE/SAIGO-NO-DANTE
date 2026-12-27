@@ -8,7 +8,7 @@ vi.mock('next-auth', () => ({ getServerSession: async () => (state.session ? { u
 vi.mock('@/lib/auth', () => ({ authOptions: {}, requireActiveUser: async () => ({ error: false, session: { user: { email: 'a@b.c', name: 'a', image: null } } }) }))
 vi.mock('@/features/community/server', () => ({ invalidateProfileDecks: async () => {} }))
 vi.mock('@/lib/supabase/find-or-create-user', () => ({ findOrCreateSupabaseUser: async () => 'user-1' }))
-vi.mock('@/lib/auth-account', async () => {
+vi.mock('@/lib/auth/account', async () => {
   const { fakeDb } = await import('../../../helpers/fake-db')
   return {
     requireAccount: async () => ({

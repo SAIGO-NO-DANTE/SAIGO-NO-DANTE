@@ -1,0 +1,4 @@
+interface:
+  display_name: "최애의 관리자 · 화면과 번역"
+  short_description: "도감·편집기의 화면과 입력, 한영일 번역을 함께 검토합니다"
+  default_prompt: "$saigo-ui 도감 검색 필터를 모바일과 세 언어에 맞춰 줘."

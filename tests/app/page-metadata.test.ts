@@ -25,10 +25,10 @@ for (const screen of [
   '@/app/[lang]/planner/community/CommunityClient', '@/app/[lang]/planner/run/RunWrapper', '@/app/[lang]/mirror-dungeon/_components/MirrorDungeonClient',
   '@/app/[lang]/keywords/_components/KeywordsClient', '@/app/[lang]/keywords/loading', '@/app/[lang]/sinners/_components/SinnersInteractive',
   '@/app/[lang]/sinners/identities/_components/IdentityBrowserClient', '@/app/[lang]/sinners/ego/_components/EGOBrowserClient', '@/features/tools/components/RandomClient',
-  '@/app/[lang]/collection/_components/CollectionClient', '@/app/[lang]/friends/_components/FriendsClient', '@/app/[lang]/announcements/AnnouncementsClient',
+  '@/app/[lang]/collection/_components/CollectionClient', '@/app/[lang]/announcements/AnnouncementsClient',
   '@/features/account/components/DeveloperConsole', '@/features/tools/components/ExperienceCalculator', '@/features/tools/components/LunacyCalendar',
   '@/features/tools/components/DamageCalculator', '@/features/motion/components/MotionBrowser', '@/features/news/components/NewsCalendar', '@/features/account/components/SupportDesk', '@/features/account/components/SupportSkeleton',
-  '@/features/friends/components/FriendsSkeleton', '@/features/planner/components/PlannerSkeleton', '@/features/mirror-dungeon/components/MirrorDungeonSkeleton',
+  '@/features/planner/components/PlannerSkeleton', '@/features/mirror-dungeon/components/MirrorDungeonSkeleton',
   '@/features/catalog/components/BrowserSkeleton', '@/features/catalog/components/SinnerLineup', '@/features/community/components/BoardHeader', '@/components/cards/CardSkeleton',
   '@/components/providers/StaticQueryAdapter', '@/components/layout/RequestTimeRoute', '@/features/account/components/LegalDocument', '@/components/ui/PageHeader',
   '@/lib/db/queries', '@/features/tools/server/collection', '@/lib/db/announcements', '@/lib/db/game-text-refs', '@/features/decks/server/builder-data', '@/lib/data/legal', '@/features/news/server/data',
@@ -56,7 +56,6 @@ const PAGES: [string, () => Promise<unknown>][] = [
   ['/random', () => import('@/app/[lang]/random/page')],
   ['/collection', () => import('@/app/[lang]/collection/page')],
   ['/calendar', () => import('@/app/[lang]/calendar/page')],
-  ['/friends', () => import('@/app/[lang]/friends/page')],
   ['/announcements', () => import('@/app/[lang]/announcements/page')],
   ['/support', () => import('@/app/[lang]/support/page')],
   ['/developers', () => import('@/app/[lang]/developers/page')],
@@ -103,12 +102,11 @@ describe('every indexable page describes itself', () => {
     }
   })
 
-  it('the planner, the deck board and the friend code board carry the search terms players use', async () => {
+  it('the planner and deck board carry the search terms players use', async () => {
     const title = async (path: string, lang: string) => (await metadataOf(PAGES.find(([page]) => page === path)![1], lang)).title
     expect(await title('/planner', 'ko')).toBe('림버스 거울 던전 플래너 — 거던 플랜 짜기')
     expect(await title('/planner', 'en')).toBe('Limbus Company Mirror Dungeon Planner — Floor Plans & Gifts')
     expect(await title('/decks', 'ko')).toBe('림버스 덱 추천·편성 공유 게시판')
-    expect(await title('/friends', 'ja')).toBe('リンバスカンパニー フレンドコード掲示板')
     expect(await title('/mirror-dungeon', 'ko')).toBe('림버스 거울 던전 E.G.O 기프트 도감 — 조합식·테마팩')
   })
 })

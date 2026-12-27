@@ -30,7 +30,7 @@ import {
   pickerThemesFor,
   reachableGiftsFor,
 } from '@/features/planner/lib/floor-view'
-import { showSuccess } from '@/lib/toast'
+import { showSuccess } from '@/lib/ui/toast'
 import FinalGiftSection from './FinalGiftSection'
 import {
   ThemePackModalPill,

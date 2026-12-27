@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/lib/i18n/navigation'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 
 /** A deck's vote and bookmark state for the signed-in viewer, and the buttons that toggle them. */
 export function useDeckReactions({ id, authStatus, initialVoteCount }: { id: string; authStatus: string; initialVoteCount: number }) {

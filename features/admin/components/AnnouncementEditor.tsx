@@ -16,7 +16,7 @@ import {
   Undo2,
   Redo2,
 } from 'lucide-react'
-import { type RichNode, safeAnnouncementLink } from '@/lib/announcements'
+import { type RichNode, safeAnnouncementLink } from '@/lib/community/announcements'
 import './editor.css'
 export default function AnnouncementEditor({
   initial,

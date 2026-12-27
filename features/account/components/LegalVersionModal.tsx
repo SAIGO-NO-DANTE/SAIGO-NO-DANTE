@@ -1,15 +1,15 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { LOGIN_CONSENT_KEY, consentMatches } from '@/lib/legal-consent'
+import { LOGIN_CONSENT_KEY, consentMatches } from '@/lib/legal/consent'
 import { useSession } from 'next-auth/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import BaseModal from '@/components/ui/BaseModal'
 import LegalConsent, { type LegalConsentState } from '@/features/account/components/LegalConsent'
-import { LEGAL_CHANGES, LEGAL_KEY_POINTS } from '@/lib/legal-summary'
+import { LEGAL_CHANGES, LEGAL_KEY_POINTS } from '@/lib/legal/summary'
 import type { LegalDoc } from '@/lib/data/legal'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 
 type LegalPayload = {
   required?: boolean

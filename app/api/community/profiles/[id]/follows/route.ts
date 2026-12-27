@@ -5,8 +5,8 @@ import { z } from 'zod';
 import { authOptions } from '@/lib/auth';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { findOrCreateSupabaseUser } from '@/lib/supabase/find-or-create-user';
-import { isAllowedRequestOrigin } from '@/lib/request-origin';
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit';
+import { isAllowedRequestOrigin } from '@/lib/server/request-origin';
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit';
 const headers = { 'Cache-Control': 'private, no-store' };
 async function handle(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

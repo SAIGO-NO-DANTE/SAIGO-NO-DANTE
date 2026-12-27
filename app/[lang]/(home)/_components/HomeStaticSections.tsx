@@ -3,7 +3,6 @@ import Image from 'next/image'
 import { getTranslations } from 'next-intl/server'
 import { cacheLife } from 'next/cache'
 import { getPageVisits } from '@/lib/cloudflare/page-visits'
-import { STORY_MAP_PAGE_BASE } from '@/lib/story-map'
 import { ArrowUpRight, ExternalLink, Globe, XIcon } from 'lucide-react'
 import { Link } from '@/lib/i18n/navigation'
 import { getGameUiAsset } from '@/lib/utils/game-ui'
@@ -98,7 +97,6 @@ const TOOLS = [
   { href: '/decks', key: 'deckBuilder', art: [] },
   { href: '/random', key: 'random', art: ['shards/yi-sang', 'shards/ishmael', 'shards/heathcliff'] },
   { href: '/motion/skills', key: 'motion', art: ['coins/normal'] },
-  { href: '/story', key: 'story', art: [], image: STORY_MAP_PAGE_BASE + '/ui/train.webp', wide: true },
   { href: '/tools/experience', key: 'experience', art: ['resources/ticket-4'], wide: true },
   { href: '/tools/lunacy', key: 'lunacy', art: ['resources/lunacy-5'] },
 ] as const
@@ -130,8 +128,6 @@ async function Tools({ t, identities }: { t: TFn; identities: IdentityWithSinner
             ) : 'portrait' in tool ? (
               // Faust, the clever one, for the recognition helper.
               <FaustPortrait className={`${styles.toolArt} ${styles.portrait}`} />
-            ) : 'image' in tool ? (
-              <Image src={tool.image} alt="" width={256} height={256} className={styles.toolArt + ' ' + styles.wideArt} unoptimized />
             ) : tool.art.length > 1 ? (
               <span className={`${styles.toolArt} ${styles.fan} ${styles.shardFan}`} aria-hidden>
                 {tool.art.map(art => <Image key={art} src={getGameUiAsset(art)} alt="" width={256} height={256} className={styles.fanCard} unoptimized />)}

@@ -21,7 +21,7 @@ import { localizeIdentityName, localizePassiveDescription, localizePassiveName }
 import { useLocale, useTranslations } from 'next-intl'
 import type { SupportedLang } from '@/lib/i18n/types'
 import ConfirmModal from '@/components/ui/ConfirmModal'
-import { showSuccess } from '@/lib/toast'
+import { showSuccess } from '@/lib/ui/toast'
 import { useDeckFormationImport } from '@/features/planner/hooks/useDeckFormationImport'
 import { toggleFormationSlot } from '@/features/planner/lib/formation-toggle'
 import FormationSourceModal from './FormationSourceModal'

@@ -8,7 +8,7 @@ import {
   modalOverlayVariants,
   modalPanelVariants,
   reducedModalPanelVariants,
-} from '@/lib/animations'
+} from '@/lib/ui/animations'
 
 interface BaseModalProps {
   open: boolean

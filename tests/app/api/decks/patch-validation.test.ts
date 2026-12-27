@@ -43,7 +43,7 @@ vi.mock('@/lib/auth', () => ({
   authOptions: {},
   requireActiveUser: async () => ({ error: false, session: { user: { email: 'a@b.c', name: 'a', image: null } } }),
 }))
-vi.mock('@/lib/audit', () => ({ writeAuditLog: async () => {} }))
+vi.mock('@/lib/server/audit', () => ({ writeAuditLog: async () => {} }))
 vi.mock('next/cache', () => ({ revalidateTag: vi.fn(), cacheLife: vi.fn(), cacheTag: vi.fn() }))
 vi.mock('@/features/account/server', () => ({
   resolveAuthor: async () => ({ author: { kind: 'user', userId: 'u1', isAdmin: false, email: 'a@b.c' } }),
@@ -55,8 +55,8 @@ vi.mock('@/features/community/server', () => ({
   revalidatePostSeries: async () => {},
   withPostAuthors: async (rows: unknown[]) => rows,
 }))
-vi.mock('@/lib/rate-limit', async () => {
-  const actual = await vi.importActual<typeof import('@/lib/rate-limit')>('@/lib/rate-limit')
+vi.mock('@/lib/server/rate-limit', async () => {
+  const actual = await vi.importActual<typeof import('@/lib/server/rate-limit')>('@/lib/server/rate-limit')
   return { ...actual, checkRequestRateLimit: () => (rateAllowed ? { allowed: true } : { allowed: false, retryAfter: 7 }) }
 })
 

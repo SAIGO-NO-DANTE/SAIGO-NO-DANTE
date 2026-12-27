@@ -3,7 +3,7 @@
 import { useCallback, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from '@/lib/i18n/navigation'
-import { showError } from '@/lib/toast'
+import { showError } from '@/lib/ui/toast'
 import type { SupportedLang } from '@/lib/i18n/types'
 
 /** The deck page's copy-code, share and fork buttons, with the "done" marks they show for two seconds. */

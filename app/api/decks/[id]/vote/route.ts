@@ -3,10 +3,10 @@ import { getServerSession } from 'next-auth'
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { authOptions } from '@/lib/auth'
-import { requireAccount } from '@/lib/auth-account'
+import { requireAccount } from '@/lib/auth/account'
 import { findOrCreateSupabaseUser } from '@/lib/supabase/find-or-create-user'
-import { checkRateLimit } from '@/lib/rate-limit'
-import { getClientIp } from '@/lib/request-meta'
+import { checkRateLimit } from '@/lib/server/rate-limit'
+import { getClientIp } from '@/lib/server/request-meta'
 import { CACHE_TAGS } from '@/lib/constants/cache-tags'
 
 function logVoteError(message: string, error: unknown) {

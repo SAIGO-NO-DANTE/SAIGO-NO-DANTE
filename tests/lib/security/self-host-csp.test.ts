@@ -17,6 +17,18 @@ async function csp(env: Record<string, string | undefined>) {
 
 afterEach(() => vi.unstubAllEnvs())
 
+it('limits external script sources to Cloudflare Analytics and Google ads', async () => {
+  const directives = await csp({ NODE_ENV: 'production' })
+  const sources = directives.find(d => d.startsWith('script-src '))!.split(/\s+/).slice(1)
+  expect(sources.sort()).toEqual([
+    "'self'", "'unsafe-inline'", "'wasm-unsafe-eval'",
+    'https://static.cloudflareinsights.com',
+    'https://pagead2.googlesyndication.com', 'https://*.googlesyndication.com',
+    'https://*.doubleclick.net', 'https://*.googleadservices.com',
+    'https://*.adtrafficquality.google', 'https://fundingchoicesmessages.google.com',
+  ].sort())
+})
+
 it('the self-hosted server upgrades insecure requests, local http does not', async () => {
   expect(await csp({ SELF_HOSTED: '1' })).toContain('upgrade-insecure-requests')
   expect(await csp({ SELF_HOSTED: undefined })).not.toContain('upgrade-insecure-requests')
@@ -26,6 +38,12 @@ it('the self-hosted server upgrades insecure requests, local http does not', asy
 
 it('no Vercel Analytics host is allowed', async () => {
   expect((await csp({})).join('; ')).not.toContain('vercel')
+})
+
+it('allows inline images without allowing fetches of data URLs', async () => {
+  const directives = await csp({ NODE_ENV: 'production' })
+  expect(directives.find(d => d.startsWith('img-src '))).toContain('data:')
+  expect(directives.find(d => d.startsWith('connect-src '))).not.toContain('data:')
 })
 
 it('the Cloudflare Web Analytics beacon may load and report', async () => {

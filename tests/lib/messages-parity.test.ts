@@ -16,7 +16,7 @@ const missingKeys = (from: Messages, other: Messages) => {
 
 describe('ko/en/ja message keys match', () => {
   it('names a key that one language lacks', () => {
-    expect(missingKeys({ friends: { title: 'a', guide: { step: 'b' } } }, { friends: { title: 'a', guide: {} } })).toEqual(['friends.guide.step'])
+    expect(missingKeys({ planner: { title: 'a', guide: { step: 'b' } } }, { planner: { title: 'a', guide: {} } })).toEqual(['planner.guide.step'])
   })
 
   const languages: Record<string, Messages> = { ko, en, ja }

@@ -15,8 +15,8 @@ import Skeleton from '@/components/ui/Skeleton'
 import { normalizeThemeKeyword, THEME_KEYWORDS } from '@/lib/constants/keywords'
 import { getLocalizedKeywordName, getLocalizedName } from '@/lib/i18n/localize'
 import type { SupportedLang } from '@/lib/i18n/types'
-import { decodeCollectionAsync, BITS_IDENTITY, BITS_EGO, BITS_PER_SINNER } from '@/lib/collection'
-import type { SinnerInfo, IdentityInfo, EGOInfo, CollectionData } from '@/lib/collection'
+import { decodeCollectionAsync, BITS_IDENTITY, BITS_EGO, BITS_PER_SINNER } from '@/lib/account/collection'
+import type { SinnerInfo, IdentityInfo, EGOInfo, CollectionData } from '@/lib/account/collection'
 
 // ── 비트 인코딩 (저장/공유용, 이 컴포넌트에서만 사용) ───────────────────────
 const TOTAL_BITS = 12 * BITS_PER_SINNER

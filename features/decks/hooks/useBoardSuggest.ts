@@ -2,9 +2,9 @@
 
 import { useMemo } from 'react'
 import { useLocale } from 'next-intl'
-import type { SuggestGroup } from '@/components/ui/SearchBox'
+import type { SuggestGroup } from '@/components/search/SearchBox'
 import type { Hit } from '@/lib/search/engine'
-import { nameGroup } from '@/components/ui/SearchRows'
+import { nameGroup } from '@/components/search/SearchRows'
 import { useKeywordData, useKeywords } from '@/components/providers/KeywordProvider'
 import type { SupportedLang } from '@/lib/i18n/types'
 import { boardEntries, boardSuggestions } from '../lib/board-suggest'

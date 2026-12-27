@@ -10,7 +10,7 @@ import { DEFAULT_AVATAR_URL } from '@/lib/constants/game'
 import QuietImage from '@/components/ui/QuietImage'
 import BaseModal from '@/components/ui/BaseModal'
 import Button from '@/components/ui/Button'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import { fetchJson } from '@/lib/utils/http'
 import './admin-users.css'
 

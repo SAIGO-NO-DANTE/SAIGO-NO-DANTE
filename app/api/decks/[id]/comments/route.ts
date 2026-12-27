@@ -4,9 +4,9 @@ import { revalidateTag } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { requireActiveUser } from '@/lib/auth'
 import { findOrCreateSupabaseUser } from '@/lib/supabase/find-or-create-user'
-import { writeAuditLog } from '@/lib/audit'
+import { writeAuditLog } from '@/lib/server/audit'
 import { CACHE_TAGS } from '@/lib/constants/cache-tags'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
 import { isNoRow } from '@/lib/supabase/no-row'
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

@@ -37,7 +37,6 @@ export const translations = {
   'nav.db.title': { ko: 'DB', en: 'DB', ja: 'DB' },
   'nav.db.mirrorDungeon': { ko: '거던', en: 'Mirror Dungeon', ja: 'ミラーダンジョン' },
   'nav.db.keywords': { ko: '키워드', en: 'Keywords', ja: 'キーワード' },
-  'nav.db.story': { ko: '스토리', en: 'Story', ja: 'ストーリー' },
   'nav.community.planner': { ko: '거던 플래너', en: 'MD Planner', ja: 'ミラダンプランナー' },
   'nav.support': { ko: '문의', en: 'Support', ja: 'お問い合わせ' },
   'nav.community.collection': { ko: '보유 현황', en: 'Collection', ja: 'コレクション' },
@@ -49,7 +48,6 @@ export const translations = {
   'nav.fun.title': { ko: '재미', en: 'Fun', ja: 'お楽しみ' },
   'nav.tools.meta': { ko: '분석', en: 'Analysis', ja: '分析' },
   'nav.fun.random': { ko: '랜덤 편성', en: 'Random', ja: 'ランダム編成' },
-  'nav.fun.prescript': { ko: '검지 지령', en: 'Index Prescripts', ja: '人差し指の指令' },
   'nav.tools.developers': { ko: '개발자 도구', en: 'Developer tools', ja: '開発者ツール' },
 
   // Mypage
@@ -334,8 +332,6 @@ export const translations = {
   'collection.meta.title': { ko: '림버스 인격·E.G.O 보유 현황 체크', en: 'Limbus Company Identity & E.G.O Collection Tracker', ja: 'リンバスカンパニー 人格・E.G.O所持状況チェック' },
   'calendar.meta.title': { ko: '림버스 소식 캘린더 — 이벤트·업데이트 일정', en: 'Limbus Company News Calendar — Events & Updates', ja: 'リンバスカンパニー ニュースカレンダー — イベント・アップデート' },
   'calendar.meta.description': { ko: '림버스 컴퍼니 공식 소식과 이벤트, 업데이트 일정을 월별 캘린더로 확인하세요.', en: 'Check Limbus Company news, events and update schedules on a monthly calendar.', ja: 'リンバスカンパニーの公式ニュース・イベント・アップデート予定を月間カレンダーで確認できます。' },
-  'friends.meta.title': { ko: '림버스 친구 코드 게시판 — 서포트 편성·구인', en: 'Limbus Company Friend Codes — Support Line-ups', ja: 'リンバスカンパニー フレンドコード掲示板' },
-  'friends.meta.description': { ko: '림버스 컴퍼니 친구 코드를 공유하고 서포트 편성과 원하는 인격 요청을 올리는 게시판입니다.', en: 'Share friend codes and post support line-ups or wanted Identities for Limbus Company.', ja: 'リンバスカンパニーのフレンドコードを共有し、サポート編成や欲しい人格の募集ができます。' },
   'support.meta.description': { ko: '최애의 관리자 문의 창구입니다. 오류 제보와 건의를 남기고 답변을 확인하세요.', en: 'Contact SAIGO NO DANTE: report a problem or send a suggestion, and read the reply.', ja: 'SAIGO NO DANTEのお問い合わせ窓口です。不具合の報告や要望を送り、返信を確認できます。' },
   'developers.meta.description': { ko: '최애의 관리자 개발자 API의 시작 방법, 문서, 테스트, 키와 사용량을 확인하는 개발자 도구입니다.', en: 'Developer tools for the SAIGO NO DANTE API: getting started, API reference, test requests, keys and usage.', ja: 'SAIGO NO DANTE APIの開発者ツール。はじめ方、APIドキュメント、テスト、キーと使用量を確認できます。' },
   'legal.terms.meta.description': { ko: '림버스 컴퍼니 팬 사이트 최애의 관리자의 이용약관입니다.', en: 'Terms of Service for SAIGO NO DANTE, a Limbus Company fan site.', ja: 'リンバスカンパニーのファンサイト SAIGO NO DANTE の利用規約です。' },

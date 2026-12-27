@@ -2,7 +2,7 @@
 
 import useSWR from 'swr'
 import { useSession } from 'next-auth/react'
-import { decodeCollectionAsync, withBaseIdentities, type CollectionData } from '@/lib/collection'
+import { decodeCollectionAsync, withBaseIdentities, type CollectionData } from '@/lib/account/collection'
 
 const DEVICE_CODE_KEY = 'limbus-collection'
 

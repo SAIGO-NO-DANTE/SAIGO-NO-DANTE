@@ -10,19 +10,19 @@ import { fetchJson } from '@/lib/utils/http'
 import './admin-dashboard.css'
 
 type Overview = {
-  queue: { inquiries: number; reports: number; drafts: number; maintenance: number }
+  queue: { inquiries: number; drafts: number; maintenance: number }
   totals: { users: number; seenDay: number; seenWeek: number; decks: number; plans: number }
   days: string[]
   series: { visits: number[]; joined: number[]; posts: number[] }
   inquiries: { id: string; title: string; status: 'open' | 'answered' | 'closed'; category: string; at: string }[]
 }
 const copy = {
-  ko: { title: '대시보드', queue: '처리할 일', inquiries: '답변 대기 문의', reports: '친구 코드 신고', drafts: '공지 초안', maintenance: '진행 중인 점검', days: '최근 14일', visits: '조회', joined: '가입', posts: '새 덱·플랜', today: '오늘', inbox: '문의', all: '전체', empty: '문의가 없습니다.', status: '현황', users: '전체 유저', seenDay: '24시간 접속', seenWeek: '7일 접속', decks: '덱', plans: '플랜', open: '답변 대기', answered: '답변 완료', closed: '종료', error: '불러오지 못했습니다.', retry: '다시 시도' },
-  en: { title: 'Dashboard', queue: 'To do', inquiries: 'Inquiries waiting', reports: 'Friend code reports', drafts: 'Draft announcements', maintenance: 'Maintenance running', days: 'Last 14 days', visits: 'Views', joined: 'Sign-ups', posts: 'New decks and plans', today: 'Today', inbox: 'Inquiries', all: 'All', empty: 'No inquiries.', status: 'Totals', users: 'Users', seenDay: 'Seen in 24 hours', seenWeek: 'Seen in 7 days', decks: 'Decks', plans: 'Plans', open: 'Waiting', answered: 'Answered', closed: 'Closed', error: 'Could not load.', retry: 'Retry' },
-  ja: { title: 'ダッシュボード', queue: '対応待ち', inquiries: '返信待ちのお問い合わせ', reports: 'フレンドコード通報', drafts: 'お知らせの下書き', maintenance: '実施中のメンテナンス', days: '直近14日', visits: '閲覧', joined: '登録', posts: '新しいデッキ・プラン', today: '今日', inbox: 'お問い合わせ', all: 'すべて', empty: 'お問い合わせはありません。', status: '現況', users: '全ユーザー', seenDay: '24時間以内の接続', seenWeek: '7日以内の接続', decks: 'デッキ', plans: 'プラン', open: '返信待ち', answered: '返信済み', closed: '終了', error: '読み込めませんでした。', retry: '再試行' },
+  ko: { title: '대시보드', queue: '처리할 일', inquiries: '답변 대기 문의', drafts: '공지 초안', maintenance: '진행 중인 점검', days: '최근 14일', visits: '조회', joined: '가입', posts: '새 덱·플랜', today: '오늘', inbox: '문의', all: '전체', empty: '문의가 없습니다.', status: '현황', users: '전체 유저', seenDay: '24시간 접속', seenWeek: '7일 접속', decks: '덱', plans: '플랜', open: '답변 대기', answered: '답변 완료', closed: '종료', error: '불러오지 못했습니다.', retry: '다시 시도' },
+  en: { title: 'Dashboard', queue: 'To do', inquiries: 'Inquiries waiting', drafts: 'Draft announcements', maintenance: 'Maintenance running', days: 'Last 14 days', visits: 'Views', joined: 'Sign-ups', posts: 'New decks and plans', today: 'Today', inbox: 'Inquiries', all: 'All', empty: 'No inquiries.', status: 'Totals', users: 'Users', seenDay: 'Seen in 24 hours', seenWeek: 'Seen in 7 days', decks: 'Decks', plans: 'Plans', open: 'Waiting', answered: 'Answered', closed: 'Closed', error: 'Could not load.', retry: 'Retry' },
+  ja: { title: 'ダッシュボード', queue: '対応待ち', inquiries: '返信待ちのお問い合わせ', drafts: 'お知らせの下書き', maintenance: '実施中のメンテナンス', days: '直近14日', visits: '閲覧', joined: '登録', posts: '新しいデッキ・プラン', today: '今日', inbox: 'お問い合わせ', all: 'すべて', empty: 'お問い合わせはありません。', status: '現況', users: '全ユーザー', seenDay: '24時間以内の接続', seenWeek: '7日以内の接続', decks: 'デッキ', plans: 'プラン', open: '返信待ち', answered: '返信済み', closed: '終了', error: '読み込めませんでした。', retry: '再試行' },
 }
 const fetcher = (url: string) => fetchJson<Overview>(url)
-const QUEUE = [['inquiries', '/admin/inquiries'], ['reports', '/admin/friends'], ['drafts', '/admin/announcements'], ['maintenance', '/admin/maintenance']] as const
+const QUEUE = [['inquiries', '/admin/inquiries'], ['drafts', '/admin/announcements'], ['maintenance', '/admin/maintenance']] as const
 const SERIES = ['visits', 'joined', 'posts'] as const
 const TOTALS = ['users', 'seenDay', 'seenWeek', 'decks', 'plans'] as const
 const EMPTY_DAYS = Array.from({ length: 14 }, () => '')

@@ -1,0 +1,4 @@
+interface:
+  display_name: "최애의 관리자 · API와 권한"
+  short_description: "API의 인증, 입력 검증, 응답과 저장 순서를 점검합니다"
+  default_prompt: "$saigo-api 플랜 목록 API에 필터를 추가하고 테스트해 줘."

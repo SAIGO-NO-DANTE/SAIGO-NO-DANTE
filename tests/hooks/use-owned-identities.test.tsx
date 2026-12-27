@@ -13,7 +13,7 @@ vi.mock('swr', () => ({
     return { data: undefined }
   },
 }))
-vi.mock('@/lib/collection', () => ({
+vi.mock('@/lib/account/collection', () => ({
   decodeCollectionAsync: mocks.decode,
   withBaseIdentities: (owned: Set<string>) => new Set([...owned, 'base-1']),
 }))

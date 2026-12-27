@@ -4,6 +4,7 @@ import { join } from 'node:path'
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8')
 const builder = read('app/[lang]/decks/new/DeckBuilderClient.tsx')
+const publishing = read('features/decks/hooks/useDeckSave.ts')
 // the detail page's copy and share buttons live in the hook the page calls
 const detail = read('features/decks/hooks/useDeckDetailActions.ts')
 
@@ -16,7 +17,7 @@ function handler(source: string, name: string) {
 
 describe('editing a deck keeps its tags', () => {
   it('handleSave sends the edit mode tags instead of an empty list', () => {
-    const save = handler(builder, 'handleSave')
+    const save = handler(publishing, 'handleSave')
     expect(save).toMatch(/tags: editMode\?\.tags \?\? \[\]/)
     expect(save).not.toMatch(/tags: \[\]/)
   })
@@ -24,7 +25,7 @@ describe('editing a deck keeps its tags', () => {
 
 describe('a failed save or copy is reported and can be retried', () => {
   it('handleSave catches a rejected fetch with showError and always clears saving', () => {
-    const save = handler(builder, 'handleSave')
+    const save = handler(publishing, 'handleSave')
     expect(save).toMatch(/try \{[\s\S]*await fetch\(/)
     expect(save).toMatch(/\} catch[\s\S]*showError\(/)
     expect(save).toMatch(/\} finally \{\s*setSaving\(false\)/)

@@ -28,10 +28,10 @@ describe('guest copy', () => {
   it('names each result of a password recovery in every locale', () => {
     for (const locale of ['ko', 'en', 'ja']) {
       const copy = getGuestCopy(locale)
-      const named = ['wrong_pin', 'pin_locked', 'no_pin', 'not_found'].map(code => guestRecoverMessage(code, locale))
-      expect(named).toEqual([copy.wrongPin, copy.pinLocked, copy.noPin, copy.noPost])
-      expect(new Set([...named, copy.recoverFailed]).size).toBe(5)
-      for (const other of ['has_post', 'failed', undefined]) expect(guestRecoverMessage(other, locale)).toBe(copy.recoverFailed)
+      const named = ['wrong_pin', 'pin_locked', 'no_pin'].map(code => guestRecoverMessage(code, locale))
+      expect(named).toEqual([copy.wrongPin, copy.pinLocked, copy.noPin])
+      expect(new Set([...named, copy.recoverFailed]).size).toBe(4)
+      for (const other of ['failed', undefined]) expect(guestRecoverMessage(other, locale)).toBe(copy.recoverFailed)
     }
   })
 })

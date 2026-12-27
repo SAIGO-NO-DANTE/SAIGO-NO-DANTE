@@ -5,7 +5,7 @@ vi.mock('next-intl', () => ({ useLocale: () => 'ko' }))
 vi.mock('@/lib/i18n/navigation', () => ({
   Link: ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => <a href={href} className={className}>{children}</a>,
 }))
-vi.mock('@/lib/toast', () => ({ showError: vi.fn(), showSuccess: vi.fn() }))
+vi.mock('@/lib/ui/toast', () => ({ showError: vi.fn(), showSuccess: vi.fn() }))
 vi.mock('@/features/community/components/Follows', () => ({ FollowSummary: () => <div data-follow-summary="" /> }))
 
 import ProfileRail, { ProfileMore } from '@/features/community/components/ProfileRail'

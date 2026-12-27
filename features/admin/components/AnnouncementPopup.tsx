@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from 'next/cache'
 import { CACHE_TAGS } from '@/lib/constants/cache-tags'
-import { announcementPreview } from '@/lib/announcements'
+import { announcementPreview } from '@/lib/community/announcements'
 import { getPopupAnnouncementForLang } from '@/lib/db/announcements'
 import AnnouncementPopupDialog from './AnnouncementPopupDialog'
 

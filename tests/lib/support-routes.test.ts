@@ -24,7 +24,7 @@ vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: m.db }))
 vi.mock('@/lib/supabase/find-or-create-user', () => ({
   findOrCreateSupabaseUser: m.owner,
 }))
-vi.mock('@/lib/rate-limit', () => ({
+vi.mock('@/lib/server/rate-limit', () => ({
   checkRequestRateLimit: () => ({ allowed: true }),
   rateLimitResponse: vi.fn(),
 }))

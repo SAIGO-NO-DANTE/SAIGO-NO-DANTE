@@ -3,7 +3,7 @@
 import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
 import type { Variants, HTMLMotionProps } from 'motion/react'
-import { fadeInUp } from '@/lib/animations'
+import { fadeInUp } from '@/lib/ui/animations'
 
 type MotionTag = 'div' | 'section' | 'article' | 'aside' | 'li' | 'span'
 type VariantState = NonNullable<Variants[string]>

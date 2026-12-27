@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { freshForToast, type Notification } from '@/lib/notifications'
+import { freshForToast, type Notification } from '@/lib/account/notifications'
 import { useVisiblePoll } from './useVisiblePoll'
 
 type Feed = { items: Notification[]; unread: number }
