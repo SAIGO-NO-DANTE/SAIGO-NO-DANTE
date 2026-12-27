@@ -19,7 +19,7 @@ import {
   addGroup, createPreset, deletePreset, placeGift, presetGiftCount, removeGift, removeGroup, toggleGift,
   type GiftPreset, type GiftPresetBody, type GiftPresetGroup, type GiftPresets,
 } from '@/features/mirror-dungeon/lib/gift-presets'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 
 /** The gift being dragged; `from` is the group it was taken from, null for one taken from the gift list. */
 interface HeldGift { key: string; from: number | null }

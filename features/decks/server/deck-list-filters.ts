@@ -1,51 +1,17 @@
 import { notePlainText } from '@/lib/notes/blocks'
 import { parseCsvParam } from '../lib/filter-params'
-import { parseSearchQuery, type ParsedSearch } from '@/lib/utils/search'
+import { parseSearchQuery, type ParsedSearch } from '@/lib/search/board-query'
 import { THEME_KEYWORDS, normalizeThemeKeyword } from '@/lib/constants/keywords'
 import {
   DECK_MAIN_KEYWORDS,
   computeDeckMainKeywordsFromSlots,
 } from '@/lib/decks/keyword-rules'
+import type { SupportedLang } from '@/lib/i18n/types'
+import { getParam, matchesMode, parseBoundedIntegerFilter, parseFormationCount, parseModeParam, type FilterMode } from '@/lib/api/board-params'
 
-export const DEFAULT_PAGE_SIZE = 20
-const MAX_PAGE_SIZE = 50
-export const ADVANCED_FILTER_CANDIDATE_LIMIT = 1000
-const SUPPORTED_DECK_LANGS = ['ko', 'en', 'ja'] as const
-const MODE_VALUES = ['or', 'and'] as const
 const PINNED_DECK_KEYWORD_SET = new Set<string>(DECK_MAIN_KEYWORDS)
 const THEME_KEYWORD_SET = new Set<string>(THEME_KEYWORDS)
-export const DECK_LIST_FILTER_BASE_SELECT = `
-        id, user_id, title, description, tags, main_keywords, content_type, lang, vote_count, view_count, comment_count, created_at,
-        guest_tag, profiles!decks_user_id_fkey(username)
-      `
-export const DECK_LIST_FILTER_SELECT_WITH_SKILL_KEYWORDS = `
-        id, user_id, title, description, tags, main_keywords, content_type, lang, vote_count, view_count, comment_count, created_at,
-        guest_tag, profiles!decks_user_id_fkey(username),
-        deck_identities(slot_order, identities(id, keywords, skill_keyword_list, skills(atk_type, skill_type))),
-        deck_egos(grade)
-      `
-export const DECK_LIST_FILTER_SELECT_LEGACY = `
-        id, user_id, title, description, tags, content_type, lang, vote_count, view_count, comment_count, created_at,
-        guest_tag, profiles!decks_user_id_fkey(username),
-        deck_identities(slot_order, identities(id, keywords)),
-        deck_egos(grade)
-      `
-export const DECK_LIST_SELECT_WITH_SKILL_KEYWORDS = `
-        id, user_id, title, description, tags, main_keywords, content_type, lang, vote_count, view_count, comment_count, created_at,
-        guest_tag, profiles!decks_user_id_fkey(username),
-        deck_identities(slot_order, gacksung, s1_count, s2_count, s3_count, identities(id, sinner_id, folder_name, game_id, keywords, skill_keyword_list, name_kr)),
-        deck_egos(ego_id, grade)
-      `
-export const DECK_LIST_SELECT_LEGACY = `
-        id, user_id, title, description, tags, content_type, lang, vote_count, view_count, comment_count, created_at,
-        guest_tag, profiles!decks_user_id_fkey(username),
-        deck_identities(slot_order, gacksung, s1_count, s2_count, s3_count, identities(id, sinner_id, folder_name, game_id, keywords, name_kr)),
-        deck_egos(ego_id, grade)
-      `
 
-type DeckLang = typeof SUPPORTED_DECK_LANGS[number]
-type DeckLangFilter = DeckLang | 'all'
-type FilterMode = typeof MODE_VALUES[number]
 type ProfileRow = { username?: string | null }
 type DeckIdentityRow = {
   slot_order: number | null
@@ -69,12 +35,13 @@ type DeckEgoRow = {
 }
 export type DeckListRow = {
   id: string
+  user_id?: string | null
   title: string
   description: string | null
   tags: string[] | null
   main_keywords?: string[] | null
   content_type?: string | null
-  lang?: DeckLang | null
+  lang?: SupportedLang | null
   vote_count: number
   view_count: number
   comment_count?: number | null
@@ -106,51 +73,6 @@ type DeckFilterIndex = {
   infoScore: number
 }
 
-function isDeckLang(value: unknown): value is DeckLang {
-  return typeof value === 'string' && SUPPORTED_DECK_LANGS.includes(value as DeckLang)
-}
-
-export function parseDeckLangFilter(value: string | null): { value: DeckLangFilter } | { error: string } {
-  if (value === null || value === 'all') return { value: 'all' }
-  if (isDeckLang(value)) return { value }
-  return { error: 'lang must be one of ko, en, ja, all' }
-}
-
-export function parseDeckMutationLang(...values: unknown[]): DeckLang {
-  return values.find(isDeckLang) ?? 'ko'
-}
-
-function getParam(searchParams: URLSearchParams, primary: string, alias?: string) {
-  const value = searchParams.get(primary)
-  if (value !== null) return value
-  return alias ? searchParams.get(alias) : null
-}
-
-function parseModeParam(value: string | null, name: string): { value: FilterMode } | { error: string } {
-  if (value === null || value === '') return { value: 'or' }
-  if (MODE_VALUES.includes(value as FilterMode)) return { value: value as FilterMode }
-  return { error: `${name} must be one of or, and` }
-}
-
-function parseBoundedIntegerFilter(
-  value: string | null,
-  name: string,
-  min: number,
-  max: number,
-): { value: number | null } | { error: string } {
-  if (value === null || value === '') return { value: null }
-  if (!/^\d+$/.test(value)) {
-    return { error: `${name} must be an integer from ${min} to ${max}` }
-  }
-
-  const parsed = Number(value)
-  if (!Number.isSafeInteger(parsed) || parsed < min || parsed > max) {
-    return { error: `${name} must be an integer from ${min} to ${max}` }
-  }
-
-  return { value: parsed }
-}
-
 export function parseAdvancedDeckFilters(searchParams: URLSearchParams): { value: AdvancedDeckFilters; hasAdvancedFilters: boolean } | { error: string } {
   const mainKeywordModeResult = parseModeParam(getParam(searchParams, 'main_keyword_mode', 'km'), 'main_keyword_mode')
   if ('error' in mainKeywordModeResult) return mainKeywordModeResult
@@ -161,20 +83,10 @@ export function parseAdvancedDeckFilters(searchParams: URLSearchParams): { value
   const identityModeResult = parseModeParam(getParam(searchParams, 'identity_mode', 'im'), 'identity_mode')
   if ('error' in identityModeResult) return identityModeResult
 
-  const formationCountResult = parseBoundedIntegerFilter(
-    getParam(searchParams, 'formation_count', 'fc'),
-    'formation_count',
-    1,
-    12,
-  )
+  const formationCountResult = parseFormationCount(searchParams)
   if ('error' in formationCountResult) return formationCountResult
 
-  const minInfoScoreResult = parseBoundedIntegerFilter(
-    getParam(searchParams, 'min_info_score', 'score'),
-    'min_info_score',
-    1,
-    3,
-  )
+  const minInfoScoreResult = parseBoundedIntegerFilter(getParam(searchParams, 'min_info_score', 'score'), 'min_info_score', 3)
   if ('error' in minInfoScoreResult) return minInfoScoreResult
 
   const q = searchParams.get('q')?.trim() ?? ''
@@ -208,41 +120,6 @@ export function parseAdvancedDeckFilters(searchParams: URLSearchParams): { value
       value.identityIds.length > 0
     ),
   }
-}
-
-export function parsePositiveIntegerParam(value: string | null, fallback: number, name: string) {
-  if (value === null) return { value: fallback }
-  if (!/^\d+$/.test(value)) {
-    return { error: `${name} must be a positive integer` }
-  }
-
-  const parsed = Number(value)
-  if (!Number.isSafeInteger(parsed) || parsed < 1) {
-    return { error: `${name} must be a positive integer` }
-  }
-
-  return { value: Math.min(parsed, MAX_PAGE_SIZE) }
-}
-
-export function parseOffsetParam(value: string | null) {
-  if (value === null) return { value: 0 }
-  if (!/^\d+$/.test(value)) {
-    return { error: 'offset must be a non-negative integer' }
-  }
-
-  const parsed = Number(value)
-  if (!Number.isSafeInteger(parsed) || parsed < 0) {
-    return { error: 'offset must be a non-negative integer' }
-  }
-
-  return { value: parsed }
-}
-
-export function isMissingDeckKeywordColumnError(error: { message?: string } | null) {
-  return Boolean(
-    error?.message?.includes('skill_keyword_list') ||
-    error?.message?.includes('main_keywords')
-  )
 }
 
 function getProfileUsername(deck: DeckListRow) {
@@ -307,13 +184,6 @@ function buildDeckFilterIndex(deck: DeckListRow): DeckFilterIndex {
   }
 }
 
-function matchesMode(required: string[], available: Set<string>, mode: FilterMode) {
-  if (required.length === 0) return true
-  return mode === 'and'
-    ? required.every(item => available.has(item))
-    : required.some(item => available.has(item))
-}
-
 function deckMatchesSearch(deck: DeckListRow, filters: AdvancedDeckFilters) {
   if (filters.searchTermsLower.length === 0) return true
   const searchText = [
@@ -352,8 +222,3 @@ export function deckMatchesAdvancedFilters(deck: DeckListRow, filters: AdvancedD
 
   return true
 }
-
-/**
- * Decks are public to everyone, so a list answer does not depend on who asks. Without a session cookie the CDN may keep
- * it for 30 seconds (and refresh it in the background). A request that carries a session cookie keeps the old no-header answer.
- */

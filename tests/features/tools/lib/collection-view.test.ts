@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { countCollection, filterCollection } from '@/features/tools/lib/collection-view'
-import type { CollectionData, IdentityInfo, EGOInfo } from '@/lib/collection'
+import type { CollectionData, IdentityInfo, EGOInfo } from '@/lib/account/collection'
 
 const identity = (id: string, keywords: string[] | null): IdentityInfo => ({ id, sinner_id: 'a', name_kr: id, game_id: null, folder_name: null, rarity: 3, keywords })
 const ego = (id: string, sin_affinity: string | null): EGOInfo => ({ id, sinner_id: 'a', name_kr: id, folder_name: null, image_url: null, grade: 'HE', sin_affinity })

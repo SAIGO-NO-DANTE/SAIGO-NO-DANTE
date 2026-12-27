@@ -6,7 +6,7 @@
 // `--replace <file>`: pictures whose paths (one per line, relative to the export, e.g. cg/911207.webp) are replaced too.
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
-import { storageName } from '../../lib/storage-name'
+import { storageName } from '../../lib/uploads/storage-name'
 import { loadEnvConfig } from '@next/env'
 import { createClient } from '@supabase/supabase-js'
 

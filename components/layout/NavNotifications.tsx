@@ -5,7 +5,7 @@ import { Bell, Mail, MessageCircle, MessageSquare, PenLine, Reply, UserPlus, X, 
 import { useTranslations } from 'next-intl'
 import RelativeTime from '@/components/ui/RelativeTime'
 import { DEFAULT_AVATAR_URL } from '@/lib/constants/game'
-import type { Notification } from '@/lib/notifications'
+import type { Notification } from '@/lib/account/notifications'
 import { NavAvatar, NavLink, focusRing } from './nav-shared'
 import styles from './NavNotifications.module.css'
 

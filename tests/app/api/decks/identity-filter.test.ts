@@ -14,7 +14,7 @@ vi.mock('@/lib/auth', () => ({ authOptions: {} }))
 vi.mock('@/features/community/server', () => ({ withPostAuthors: async (rows: unknown[]) => rows, saveSeriesChoice: async () => null }))
 vi.mock('@/features/account/server', () => ({ authorColumns: () => ({}), authorRateKey: () => undefined, guestPinOf: () => null, recordGuestAuthorship: async () => null, resolveAuthor: async () => ({}) }))
 vi.mock('@/lib/push/send', () => ({ pushForPost: async () => {} }))
-vi.mock('@/lib/audit', () => ({ writeAuditLog: async () => {} }))
+vi.mock('@/lib/server/audit', () => ({ writeAuditLog: async () => {} }))
 vi.mock('next/cache', () => ({ revalidateTag: vi.fn(), revalidatePath: vi.fn(), cacheLife: vi.fn(), cacheTag: vi.fn() }))
 
 import { NextRequest } from 'next/server'

@@ -14,7 +14,7 @@ import type { DeckFilterIdentity, DeckFilterSinner } from './DeckIdentityFilterM
 import FormationCountFilter from './FormationCountFilter'
 import InfoScoreLabel from './InfoScoreLabel'
 import Sheet from '@/components/ui/Sheet'
-import SearchBox, { type SuggestGroup } from '@/components/ui/SearchBox'
+import SearchBox, { type SuggestGroup } from '@/components/search/SearchBox'
 import { FilterChoice, FilterFieldHelp, FilterIconTile, FilterPicked, FilterSection, FilterSinnerTiles, FilterTextButton, filterStyles } from '@/components/board/FilterControls'
 
 // The closed BaseModal is SSR-safe; opting out here aborts the whole list's Suspense boundary.

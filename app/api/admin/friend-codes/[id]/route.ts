@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase/admin'
-import { writeAuditLog } from '@/lib/audit'
+import { writeAuditLog } from '@/lib/server/audit'
 import { isUuid } from '@/lib/utils/uuid'
 
 /**

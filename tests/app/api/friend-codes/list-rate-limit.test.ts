@@ -8,7 +8,7 @@ const afterTasks: (() => unknown)[] = []
 const adminCalls: string[] = []
 
 vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: (task: () => unknown) => { afterTasks.push(task) } }))
-vi.mock('@/lib/rate-limit', () => ({
+vi.mock('@/lib/server/rate-limit', () => ({
   checkRequestRateLimit: (_request: unknown, options: unknown) => { limits.push(options); return { allowed, retryAfter: 60 } },
   rateLimitResponse: () => NextResponse.json({ error: 'slow' }, { status: 429 }),
 }))

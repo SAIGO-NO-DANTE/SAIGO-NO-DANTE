@@ -2,6 +2,7 @@ import { deleteTempSlot, loadTempSlots, saveTempSlot, type TempSlot } from '@/li
 import { createInitialState, getIdentitySkillDistribution, normalizePlannerThemeId, normalizeSkillDistribution, type PlannerState, type Difficulty, type SkillDistribution, type IdentityData, type EgoData } from '@/lib/planner/types'
 import { getLegacyPlanFloorDifficulty, isFloorDifficulty } from '@/lib/planner/floor-difficulty'
 import type { RunState } from './run-types'
+import { withLcbIdentitySlots } from './lcb'
 import { readJson } from '@/lib/utils/local-storage'
 
 interface PlanData {
@@ -160,7 +161,12 @@ export function decodedPlanToPlannerState(decoded: DecodedPlan, identities: Iden
   }
 }
 
-/** Build a reviewable planner draft from observations; the source plan remains untouched. */
+/** The editor fills missing sinners with LCB backups. Assist only needs the slots in the shared plan. */
+export function decodedPlanToEditorState(decoded: DecodedPlan, identities: IdentityData[], egos: EgoData[]): PlannerState {
+  const plan = decodedPlanToPlannerState(decoded, identities, egos)
+  return { ...plan, identitySlots: withLcbIdentitySlots(identities, plan.identitySlots) }
+}
+
 /**
  * The plan's gift inventory after a run: the source plan's start and observed gifts as they were, then every gift still
  * held at the end (fusions and sales already applied) as a final gift, keeping the enhancement the plan gave that gift.

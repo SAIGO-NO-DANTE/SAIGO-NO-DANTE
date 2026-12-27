@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireUser } from '@/lib/auth'
-import { newestFirst, toNotification, type NotificationRow } from '@/lib/notifications'
+import { newestFirst, toNotification, type NotificationRow } from '@/lib/account/notifications'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 const failed = () => NextResponse.json({ error: '알림을 불러오지 못했습니다.' }, { status: 500 })

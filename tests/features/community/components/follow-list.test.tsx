@@ -4,8 +4,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 vi.mock('next-intl', () => ({ useLocale: () => 'ko' }))
 vi.mock('next-auth/react', () => ({ useSession: () => ({ status: 'authenticated' }) }))
 vi.mock('next/image', () => ({ default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} /> }))
-vi.mock('@/lib/auth-return', () => ({ goToLogin: vi.fn() }))
-vi.mock('@/lib/toast', () => ({ showError: vi.fn(), showSuccess: vi.fn() }))
+vi.mock('@/lib/auth/login-return', () => ({ goToLogin: vi.fn() }))
+vi.mock('@/lib/ui/toast', () => ({ showError: vi.fn(), showSuccess: vi.fn() }))
 vi.mock('@/components/ui/BaseModal', () => ({ default: () => null }))
 vi.mock('@/lib/i18n/navigation', () => ({
   Link: ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => <a href={href} className={className}>{children}</a>,

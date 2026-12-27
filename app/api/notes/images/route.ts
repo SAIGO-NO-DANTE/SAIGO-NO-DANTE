@@ -1,5 +1,5 @@
 import { requireActiveUser } from "@/lib/auth";
-import { checkRequestRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { checkRequestRateLimit, rateLimitResponse } from "@/lib/server/rate-limit";
 import { uploadImage } from "@/lib/uploads/image";
 export async function POST(request: Request) {
   const auth = await requireActiveUser();

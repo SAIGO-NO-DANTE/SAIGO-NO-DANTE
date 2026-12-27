@@ -7,7 +7,7 @@ import {
   GIFT_PRESET_ACCOUNT_STORAGE, GIFT_PRESET_STORAGE, accountPresets, normalizePresets, presetRequest, presetSlot, presetSyncPlan, presetsFromRows,
   type GiftPresets,
 } from '@/features/mirror-dungeon/lib/gift-presets'
-import { showError } from '@/lib/toast'
+import { showError } from '@/lib/ui/toast'
 
 const API = '/api/mirror-dungeon/gift-presets'
 const SAVE_DELAY = 800

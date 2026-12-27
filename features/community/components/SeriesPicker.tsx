@@ -8,7 +8,7 @@ import { Check, Layers } from 'lucide-react'
 import BaseModal from '@/components/ui/BaseModal'
 import Button from '@/components/ui/Button'
 import { SERIES_TITLE_MAX, type SeriesPostKind, type SeriesSummary } from '@/features/community/lib/series-order'
-import { showError } from '@/lib/toast'
+import { showError } from '@/lib/ui/toast'
 
 type Listing = { series: SeriesSummary[]; current: string | null }
 

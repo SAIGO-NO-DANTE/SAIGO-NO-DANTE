@@ -17,6 +17,18 @@ async function csp(env: Record<string, string | undefined>) {
 
 afterEach(() => vi.unstubAllEnvs())
 
+it('limits external script sources to Cloudflare Analytics and Google ads', async () => {
+  const directives = await csp({ NODE_ENV: 'production' })
+  const sources = directives.find(d => d.startsWith('script-src '))!.split(/\s+/).slice(1)
+  expect(sources.sort()).toEqual([
+    "'self'", "'unsafe-inline'", "'wasm-unsafe-eval'",
+    'https://static.cloudflareinsights.com',
+    'https://pagead2.googlesyndication.com', 'https://*.googlesyndication.com',
+    'https://*.doubleclick.net', 'https://*.googleadservices.com',
+    'https://*.adtrafficquality.google', 'https://fundingchoicesmessages.google.com',
+  ].sort())
+})
+
 it('the self-hosted server upgrades insecure requests, local http does not', async () => {
   expect(await csp({ SELF_HOSTED: '1' })).toContain('upgrade-insecure-requests')
   expect(await csp({ SELF_HOSTED: undefined })).not.toContain('upgrade-insecure-requests')

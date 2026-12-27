@@ -18,7 +18,7 @@ import type { Difficulty, FloorDifficulty, GiftData, ThemeData, RecipeData } fro
 import { themeExclusiveGiftIds, withThemeRewards } from '@/lib/planner/fusion'
 import { getLocalizedName } from '@/lib/i18n/localize'
 import type { SupportedLang } from '@/lib/i18n/types'
-import { staggerContainer, workbenchStaggerItem } from '@/lib/animations'
+import { staggerContainer, workbenchStaggerItem } from '@/lib/ui/animations'
 
 type FloorPreviewEntry = {
   constraints?: number[]

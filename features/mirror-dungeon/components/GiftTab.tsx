@@ -23,7 +23,7 @@ import { createPreset, presetSections } from '@/features/mirror-dungeon/lib/gift
 import { useGiftPresets } from '@/features/mirror-dungeon/hooks/useGiftPresets'
 import { useStored } from '@/hooks/useStored'
 import { useCompanionWindow } from '@/features/assist/hooks/useCompanionWindow'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 
 interface GiftTabProps extends GiftCatalogFilters {
   gifts: EgoGift[]

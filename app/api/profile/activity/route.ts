@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { randomBytes } from 'crypto'
 import { authOptions } from '@/lib/auth'
-import { getRequestMetadata, hashDeviceToken } from '@/lib/request-meta'
+import { getRequestMetadata, hashDeviceToken } from '@/lib/server/request-meta'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 const DEVICE_COOKIE_NAME = 'sdd_device_token'

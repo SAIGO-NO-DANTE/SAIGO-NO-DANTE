@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { authorRateKey, resolveAuthor } from '@/features/account/server'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
 import { fail, isRequestDecision } from '@/features/friends'
 import { isAuthorOf, isBlocked } from '@/features/friends/server'
 import { isUuid } from '@/lib/utils/uuid'

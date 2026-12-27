@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { createInitialRunState, normalizeRunState, runReducer } from '@/features/planner/lib/run-types'
-import { decodedPlanToPlannerState, decodePlan, encodePlan, loadRunDraft, runStateToPlannerState } from '@/features/planner/lib/encoder'
+import { decodedPlanToEditorState, decodedPlanToPlannerState, decodePlan, encodePlan, loadRunDraft, runStateToPlannerState } from '@/features/planner/lib/encoder'
 import { createInitialState, type EgoData, type IdentityData } from '@/lib/planner/types'
 
 it('keeps planned goals separate from observations and preserves the source', () => {
@@ -183,4 +183,24 @@ it('a fusion whose result is not recorded (a vestige) only removes its materials
   expect(fused.floorLogs[0].acquiredGifts).toEqual(['1', '2', '3'])
   expect(runReducer(run, { type: 'CRAFT_FUSION', materialIds: [], resultId: null })).toBe(run)
   expect(runReducer(run, { type: 'CRAFT_FUSION', materialIds: ['9'], resultId: null })).toBe(run)
+})
+
+it('restores the same shared formation in the editor and Assist, with LCB backups only in the editor', async () => {
+  const identities: IdentityData[] = [
+    { id: 'custom', sinner_id: 'yi-sang', game_id: '10102', name_kr: '선택', rarity: 3, keywords: [], folder_name: null },
+    { id: 'base', sinner_id: 'yi-sang', game_id: '10101', name_kr: '이상', rarity: 1, keywords: [], folder_name: null },
+    { id: 'backup', sinner_id: 'faust', game_id: '10201', name_kr: '파우스트', rarity: 1, keywords: [], folder_name: null },
+  ]
+  const source = createInitialState('hard')
+  source.floorPlan[0].memo = 'Keep the first floor note'
+  const plan = await decodePlan(await encodePlan(source))
+  plan.identityIds = ['removed', 'custom']
+  plan.skillDistributions = [[3, 2, 1], [2, 2, 2]]
+
+  const run = decodedPlanToPlannerState(plan, identities, [])
+  const editor = decodedPlanToEditorState(plan, identities, [])
+  expect(run.identitySlots).toMatchObject([{ identity_id: 'custom', slot_order: 1, s1_count: 2 }])
+  expect(editor.identitySlots).toMatchObject([run.identitySlots[0], { identity_id: 'backup', slot_order: 99 }])
+  expect(editor.floorPlan).toEqual(run.floorPlan)
+  expect(editor.floorPlan[0].memo).toBe('Keep the first floor note')
 })

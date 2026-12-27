@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { decodeCollectionAsync, withBaseIdentities, type CollectionData } from '@/lib/collection'
+import { decodeCollectionAsync, withBaseIdentities, type CollectionData } from '@/lib/account/collection'
 import { useOwnedIdentities } from '@/hooks/useOwnedIdentities'
 
 type SetFilterQuery = (values: { ownedIdentity?: boolean | null; ownedEgo?: boolean | null }) => unknown

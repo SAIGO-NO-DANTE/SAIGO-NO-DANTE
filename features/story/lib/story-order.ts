@@ -1,4 +1,4 @@
-import type { StoryIndexEntry } from '@/lib/story-map'
+import type { StoryIndexEntry } from './map'
 
 /** Story order, oldest first, as the game's Drive list (newest on top) reads backwards: by chapter number, so 9.5장
  * follows 9장; two stories of the same number (5.5장) by in-story date, then id. */

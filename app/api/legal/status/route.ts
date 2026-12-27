@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { requireAccount } from '@/lib/auth-account'
+import { requireAccount } from '@/lib/auth/account'
 import { getCurrentLegalDocs, getLegalDoc, getUserLegalAcknowledgements, toLegalStatusPayload, type LegalDoc } from '@/lib/data/legal'
 
 type ProfileSuspensionRow = {

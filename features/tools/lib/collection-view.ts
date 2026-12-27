@@ -1,4 +1,4 @@
-import type { CollectionData } from '@/lib/collection'
+import type { CollectionData } from '@/lib/account/collection'
 import { normalizeThemeKeyword } from '@/lib/constants/keywords'
 import { normalizeSin } from '@/lib/constants/sin'
 import type { SinType } from '@/lib/types'

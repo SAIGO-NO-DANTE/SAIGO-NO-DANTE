@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type Dispatch, type SetStateAction } from 'react'
 import { useTranslations } from 'next-intl'
-import { showError } from '@/lib/toast'
+import { showError } from '@/lib/ui/toast'
 import { mergeViewerFields, normalizeDeckDetail, type DeckDetail } from '../lib/deck-detail-analysis'
 
 export type { DeckDetail } from '../lib/deck-detail-analysis'

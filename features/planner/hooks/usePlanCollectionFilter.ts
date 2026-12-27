@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { parseAsBoolean, useQueryState } from 'nuqs'
-import { decodeCollectionAsync, withBaseIdentities, type CollectionData } from '@/lib/collection'
+import { decodeCollectionAsync, withBaseIdentities, type CollectionData } from '@/lib/account/collection'
 import { useOwnedIdentities } from '@/hooks/useOwnedIdentities'
 
 /**

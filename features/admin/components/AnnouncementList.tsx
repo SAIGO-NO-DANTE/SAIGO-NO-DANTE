@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react'
 import { ArrowRight, Megaphone, Pin } from 'lucide-react'
 import Link from 'next/link'
 import QuietImage from '@/components/ui/QuietImage'
-import { announcementDate, type AnnouncementPreview } from '@/lib/announcements'
+import { announcementDate, type AnnouncementPreview } from '@/lib/community/announcements'
 import './announcements.css'
 
 /** Date and pin mark of an announcement. */

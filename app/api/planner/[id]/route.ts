@@ -4,7 +4,7 @@ import { revalidatePostSeries, saveSeriesChoice } from '@/features/community/ser
 import { ownsPost, resolveAuthor } from '@/features/account/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { CACHE_TAGS } from '@/lib/constants/cache-tags'
-import { writeAuditLog } from '@/lib/audit'
+import { writeAuditLog } from '@/lib/server/audit'
 import { normalizeFloorPlanDifficulty, normalizePlanDifficulty } from '@/lib/planner/floor-difficulty'
 import { storedPlanDifficulty } from '@/lib/planner/strip-plan-for-list'
 import type { TablesUpdate } from '@/lib/supabase/database.types'

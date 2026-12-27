@@ -6,7 +6,7 @@ import type { EgoData, IdentityData, PlannerAction, PlannerState, SinnerData } f
 import type { planSlotsFromTeamCode } from '@/lib/planner/team-code-import'
 import { planSlotsFromDeckRows } from '@/lib/planner/formation-transfer'
 import { withLcbIdentitySlots } from '@/features/planner/lib/lcb'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 
 type CodeSlots = NonNullable<ReturnType<typeof planSlotsFromTeamCode>>
 

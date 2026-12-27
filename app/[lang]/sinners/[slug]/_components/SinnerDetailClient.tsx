@@ -9,7 +9,7 @@ import { useRouter, usePathname } from '@/lib/i18n/navigation'
 import Image from 'next/image'
 import { ArrowDown, ArrowUp } from 'lucide-react'
 import Dropdown from '@/components/ui/Dropdown'
-import SearchBox from '@/components/ui/SearchBox'
+import SearchBox from '@/components/search/SearchBox'
 
 const DROPDOWN_BUTTON_STYLE = { minHeight: '2.5rem', background: '#120e09', borderColor: '#2e2417', fontFamily: 'var(--font-body)', fontSize: '0.8125rem' }
 import { Sinner, Identity, EGO, RARITY_ICON_MAP } from '@/lib/data/sinners'

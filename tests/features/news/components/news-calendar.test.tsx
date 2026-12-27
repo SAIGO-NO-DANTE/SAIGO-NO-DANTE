@@ -15,7 +15,7 @@ vi.mock('next-intl', () => ({
 vi.mock('next-auth/react', () => ({ useSession: () => ({ data: { user: { isAdmin: m.admin } } }) }))
 vi.mock('next/image', () => ({ default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} /> }))
 vi.mock('@/lib/i18n/navigation', () => ({ useRouter: () => ({ push: () => {}, refresh: () => {} }) }))
-vi.mock('@/lib/toast', () => ({ showSuccess: () => {}, showError: () => {} }))
+vi.mock('@/lib/ui/toast', () => ({ showSuccess: () => {}, showError: () => {} }))
 vi.mock('@/components/ui/ConfirmModal', () => ({ default: () => null }))
 vi.mock('@/components/ui/BaseModal', () => ({ default: ({ open, children }: { open: boolean; children: React.ReactNode }) => (open ? <div role="dialog">{children}</div> : null) }))
 

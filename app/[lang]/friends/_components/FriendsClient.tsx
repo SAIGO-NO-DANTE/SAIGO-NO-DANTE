@@ -17,7 +17,7 @@ import ConfirmModal from '@/components/ui/ConfirmModal'
 import PageHeader from '@/components/ui/PageHeader'
 import { Link } from '@/lib/i18n/navigation'
 import { getIdentityImageUrl } from '@/lib/utils/images'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import styles from './Friends.module.css'
 
 /** "23:14": hours and minutes until a want post is deleted. */

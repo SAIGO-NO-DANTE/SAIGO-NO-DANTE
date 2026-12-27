@@ -2,11 +2,11 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Construction, Plus, Trash2 } from 'lucide-react'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import Button, { buttonClass } from '@/components/ui/Button'
 import Switch from '@/components/ui/Switch'
 import ConfirmModal from '@/components/ui/ConfirmModal'
-import { maintenanceStatus, type MaintenanceRow, type MaintenanceStatus } from '@/lib/maintenance'
+import { maintenanceStatus, type MaintenanceRow, type MaintenanceStatus } from '@/lib/navigation/maintenance'
 
 type Draft = { path: string; reason: string; message: string; starts: string; ends: string; is_active: boolean }
 const EMPTY: Draft = { path: '/', reason: '', message: '', starts: '', ends: '', is_active: true }

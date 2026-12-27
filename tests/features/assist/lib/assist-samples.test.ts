@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { AssistSampleRecorder, parseSampleMeta, readSampleConsent, SAMPLE_CONSENT, SAMPLE_DAILY_LIMIT, sampleExpiresAt, SAMPLES_STORAGE_KEY, screenChanged, takeDailySample, type SampleMeta } from '@/features/assist/lib/assist-samples'
-import { checkRateLimit } from '@/lib/rate-limit'
+import { checkRateLimit } from '@/lib/server/rate-limit'
 
 const memory = () => {
   const items = new Map<string, string>()

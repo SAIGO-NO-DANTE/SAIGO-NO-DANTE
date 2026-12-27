@@ -1,0 +1,4 @@
+interface:
+  display_name: "최애의 관리자 · 어시스트 워커"
+  short_description: "화면 캡처, 인식 워커와 모델 파일의 연결을 검증합니다"
+  default_prompt: "$saigo-assist 어시스트 모드에서 OCR 워커가 로드되지 않는 이유를 찾아 줘."

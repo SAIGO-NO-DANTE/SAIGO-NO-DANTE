@@ -3,7 +3,7 @@
 import { useId, useState } from 'react'
 import { ChevronDown, Check } from 'lucide-react'
 import type { LegalDoc } from '@/lib/data/legal'
-import { emphasisParts } from '@/lib/legal-summary'
+import { emphasisParts } from '@/lib/legal/summary'
 import './legal-consent.css'
 
 type DocType = LegalDoc['type']

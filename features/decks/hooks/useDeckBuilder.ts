@@ -17,7 +17,7 @@ import {
 } from '../lib/deck-builder-model'
 
 // What the deck builder page reads beside the hooks (not exported by the entry file: that adds to every route's first JS).
-export { buildDeckInsightData, buildDeckSaveRows } from '../lib/deck-builder-model'
+export { buildDeckInsightData } from '../lib/deck-builder-model'
 export type { EditMode, ForkMode } from '../lib/deck-builder-model'
 
 type DecodedDeck = { deckSlots: DeckBuilderSlots; egoSlots: DeckBuilderEgoSlots; formationOrder: string[] }

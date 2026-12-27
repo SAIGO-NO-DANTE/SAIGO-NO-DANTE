@@ -1,4 +1,4 @@
-import type { DungeonRect, RGBA } from '@/lib/story-map'
+import type { DungeonRect, RGBA } from './map'
 
 /** Draws the story dungeon map the way the game's camera does (WebGL2): every Unity Image is a quad on the map canvas
  * (world y 0), drawn in the game's order with UI/Default's colour (texture × colour, SrcAlpha / OneMinusSrcAlpha),

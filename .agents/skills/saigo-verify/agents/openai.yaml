@@ -1,0 +1,4 @@
+interface:
+  display_name: "최애의 관리자 · 검증과 회귀 테스트"
+  short_description: "변경 범위별로 단위 테스트, 빌드와 브라우저 검증을 선택합니다"
+  default_prompt: "$saigo-verify 이번 변경에 필요한 검증을 실행하고 결과를 정리해 줘."

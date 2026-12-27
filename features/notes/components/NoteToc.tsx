@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { useLocale } from 'next-intl'
 import { ChevronDown, Link as LinkIcon } from 'lucide-react'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import { NOTE_TOC_MIN, activeHeading, type NoteHeading } from '@/features/notes/lib/toc'
 import { tr } from '@/features/notes/lib/tr'
 import './note-toc.css'

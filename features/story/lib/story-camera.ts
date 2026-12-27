@@ -3,7 +3,7 @@
 // so the content's anchored position is minus the viewport's top-left corner in map pixels (y from the bottom). The
 // camera centre used here is the viewport's centre. Map tiles are 2048 px drawn every 2028 px (map cols*2028+20 wide).
 
-import type { CameraSetting } from '@/lib/story-map'
+import type { CameraSetting } from './map'
 
 export const STRIDE = 2028
 

@@ -16,7 +16,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Link, useRouter } from '@/lib/i18n/navigation'
 import { useSession } from 'next-auth/react'
 import { ArrowLeft, Heart, Bookmark, Share2, GitFork, Copy, Check, Pencil, Trash2 } from 'lucide-react'
-import { showSuccess, showError } from '@/lib/toast'
+import { showSuccess, showError } from '@/lib/ui/toast'
 import ConfirmModal from '@/components/ui/ConfirmModal'
 import { useGuestPosts } from '@/features/account/hooks/useGuestPosts'
 import { guestHeaders, getGuestCopy, guestAuthorName } from '@/features/account'
@@ -47,7 +47,7 @@ import { buildSkillExchangeRow, computeDeckAnalysis, slotUptie, useDeckDetailMod
 import { useDeckReactions } from '@/features/decks/hooks/useDeckReactions'
 import { useSectionNav } from '@/features/decks/hooks/useSectionNav'
 import type { SupportedLang } from '@/lib/i18n/types'
-import { workbenchReveal } from '@/lib/animations'
+import { workbenchReveal } from '@/lib/ui/animations'
 import styles from './DeckDetail.module.css'
 
 const IdentityDetailModal = dynamic(() => import('@/features/catalog/components/IdentityDetailModal'), { ssr: false })

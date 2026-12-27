@@ -1,6 +1,6 @@
 import { uploadImage } from '@/lib/uploads/image'
 import { requireAdmin } from '@/lib/auth'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
 export async function POST(request: Request) {
   const auth = await requireAdmin()
   if (auth.error) return auth.response

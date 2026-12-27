@@ -3,7 +3,7 @@ import {
   type RichNode,
   safeAnnouncementImage,
   safeAnnouncementLink,
-} from '@/lib/announcements'
+} from '@/lib/community/announcements'
 import './announcements.css'
 function renderNode(node: RichNode, index: number): ReactNode {
   const children = node.content?.map(renderNode)

@@ -12,8 +12,8 @@ const audits: unknown[] = []
 
 vi.mock('next-auth', () => ({ getServerSession: async () => null }))
 vi.mock('@/lib/auth', () => ({ authOptions: {} }))
-vi.mock('@/lib/audit', () => ({ writeAuditLog: async (entry: unknown) => { audits.push(entry) } }))
-vi.mock('@/lib/rate-limit', () => ({
+vi.mock('@/lib/server/audit', () => ({ writeAuditLog: async (entry: unknown) => { audits.push(entry) } }))
+vi.mock('@/lib/server/rate-limit', () => ({
   checkRequestRateLimit: () => ({ allowed, retryAfter: 60 }),
   rateLimitResponse: () => NextResponse.json({ error: 'slow' }, { status: 429 }),
 }))

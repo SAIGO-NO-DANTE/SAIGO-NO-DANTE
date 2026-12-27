@@ -2,8 +2,8 @@
 
 import { useMemo } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import type { SuggestGroup } from '@/components/ui/SearchBox'
-import { nameGroup } from '@/components/ui/SearchRows'
+import type { SuggestGroup } from '@/components/search/SearchBox'
+import { nameGroup } from '@/components/search/SearchRows'
 import type { SupportedLang } from '@/lib/i18n/types'
 import { keepFound } from '@/lib/search/query'
 import { egoEntries, identityEntries, searchNames, sinnerContext } from '@/features/catalog/lib/catalog-suggestions'

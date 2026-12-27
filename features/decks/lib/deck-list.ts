@@ -1,6 +1,6 @@
 import type { DeckSummary } from '@/components/cards/DeckCard'
 import { THEME_KEYWORDS, normalizeThemeKeyword } from '@/lib/constants/keywords'
-import { missingFormationCount } from '@/lib/collection'
+import { missingFormationCount } from '@/lib/account/collection'
 import { DECK_MAIN_KEYWORDS } from '@/lib/decks/keyword-rules'
 import type { DeckFilterSinner } from '../components/DeckIdentityFilterModal'
 

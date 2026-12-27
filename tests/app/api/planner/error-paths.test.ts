@@ -8,9 +8,9 @@ vi.mock('next/cache', () => ({ revalidateTag: vi.fn(), revalidatePath: vi.fn() }
 vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: () => {} }))
 vi.mock('@/lib/auth', () => ({ authOptions: {}, requireActiveUser: async () => ({ error: false, session: { user: { email: 'a@b.c', name: 'a', image: null } } }) }))
 vi.mock('@/lib/supabase/find-or-create-user', () => ({ findOrCreateSupabaseUser: async () => 'u1' }))
-vi.mock('@/lib/audit', () => ({ writeAuditLog: async () => {} }))
+vi.mock('@/lib/server/audit', () => ({ writeAuditLog: async () => {} }))
 vi.mock('@/lib/push/send', () => ({ pushForComment: async () => {}, pushForPost: async () => {} }))
-vi.mock('@/lib/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => new Response(null, { status: 429 }) }))
+vi.mock('@/lib/server/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => new Response(null, { status: 429 }) }))
 vi.mock('@/features/account/server', () => ({
   resolveAuthor: async () => ({ author: { kind: 'user', userId: 'u1', isAdmin: false, email: 'a@b.c' } }),
   ownsPost: async () => true,

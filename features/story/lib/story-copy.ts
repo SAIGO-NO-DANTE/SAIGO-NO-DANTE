@@ -1,10 +1,8 @@
 // 스토리 맵 화면이 같이 쓰는 문구와 보조 계산. 화면 조각(StoryClient, StagePanel, DungeonView)이 서로를 가져오지 않도록 여기로 뺐다.
 
-import type { StoryNode, StorySubchapter, Texts } from '@/lib/story-map'
+import type { StoryNode, StorySubchapter } from './map'
 import type { SinType } from '@/lib/types'
 import type { AttackTypeKey } from '@/components/ui/AttackTypeIcon'
-
-export type Lang = 'ko' | 'en' | 'ja'
 
 export const L = {
   ko: {
@@ -32,8 +30,6 @@ export const L = {
     difficulty: ['ノーマル', 'ハード'], groups: '編', group: (n: number) => ['上編', '中編', '下編'][n - 1] ?? `${n}編`, pickHint: 'ステージを押すと敵情報が開きます', loading: 'マップを読み込み中',
   },
 }
-
-export const text = (t: Texts | null | undefined, lang: Lang) => t?.[lang] ?? t?.ko ?? t?.en ?? ''
 
 // Effective attribute marks: the shared brown attack type icon and the site's sin icons.
 export const ATK_ICONS: Record<string, AttackTypeKey> = { SLASH: 'slash', PENETRATE: 'pierce', HIT: 'blunt' }

@@ -8,7 +8,7 @@ import { useRouter } from '@/lib/i18n/navigation'
 import BaseModal from '@/components/ui/BaseModal'
 import ConfirmModal from '@/components/ui/ConfirmModal'
 import { moveSeriesItem, orderSeriesItems, SERIES_TITLE_MAX, type SeriesItem } from '@/features/community/lib/series-order'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 
 const fetchOwner = (url: string) => fetch(url).then(res => (res.ok ? res.json() : { isOwner: false })) as Promise<{ isOwner: boolean }>
 

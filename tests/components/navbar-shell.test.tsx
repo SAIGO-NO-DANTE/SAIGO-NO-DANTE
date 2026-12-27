@@ -21,7 +21,7 @@ vi.mock('next/dynamic', async () => {
   const { lazy } = await import('react')
   return { default: (loader: () => Promise<{ default: React.ComponentType }>) => lazy(loader) }
 })
-vi.mock('@/components/ui/SearchModal', async () => {
+vi.mock('@/components/search/SearchModal', async () => {
   await new Promise(() => {})
   return { default: () => null }
 })

@@ -12,7 +12,7 @@ import { giftKeywordLabel } from '@/features/mirror-dungeon/components/GiftCatal
 import { eventRoomOptions, optionLeadingTo, runBlessing, START_FORMATION_POINTS, visitShelf, type Prescript, type PrescriptContext, type PrescriptGoal, type PrescriptGrade } from '@/features/tools/lib/prescript'
 import { captureEvidence, useAssistCapture } from '@/features/assist/hooks/useAssistCapture'
 import type { MdEvent, MdEventChoice } from '@/features/mirror-dungeon'
-import { recognizableEvents } from '@/lib/utils/event-catalog'
+import { recognizableEvents } from '@/lib/mirror-dungeon/event-catalog'
 import { useCompanionWindow } from '@/features/assist/hooks/useCompanionWindow'
 import { LEFT_SHOP, usePrescript } from '@/features/tools/hooks/usePrescript'
 import type { SupportedLang } from '@/lib/i18n'

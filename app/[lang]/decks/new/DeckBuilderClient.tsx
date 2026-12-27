@@ -1,40 +1,26 @@
 'use client'
 
 import BackLink from '@/components/navigation/BackLink'
-import { pendingNoteUploads, noteUploadInProgressMessage } from '@/lib/notes/images'
-
-import { showError, showSuccess } from '@/lib/toast'
-import { guestHeaders, getGuestCopy, guestPinProblem } from '@/features/account'
+import { showError, showSuccess } from '@/lib/ui/toast'
+import { getGuestCopy } from '@/features/account'
 import GuestPinInput from '@/features/account/components/GuestPinInput'
-import { deleteTempSlot, saveTempSlot, type TempSlot } from '@/lib/drafts/temp-slots'
-import { DECK_DRAFTS_KEY, autosaveKey, isDeckDraft, loadDeckDraftSlots, type DeckDraft } from '@/features/notes'
 import TempSaveMenu from '@/components/ui/TempSaveMenu'
 import AutosaveRestoreModal from '@/components/ui/AutosaveRestoreModal'
-import { useAutosaveDraft } from '@/features/notes/hooks/useAutosaveDraft'
 import SeriesPicker from '@/features/community/components/SeriesPicker'
 
 import { useState, useMemo, useEffect, useRef } from 'react'
 import dynamic from 'next/dynamic'
 import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { useRouter } from '@/lib/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { useSession } from 'next-auth/react'
 import { useQueryState, parseAsString } from 'nuqs'
 import { Link } from '@/lib/i18n/navigation'
-import {
-  Sinner,
-  Identity,
-  EGO,
-  Skill,
-  Passive,
-} from '@/lib/data/sinners'
-// IdentityCard → IdentityTab 내부에서 직접 렌더링
-
+import type { Sinner, Identity, EGO, Skill, Passive } from '@/lib/data/sinners'
 import { encodeDeckCode, decodeDeckCode } from '@/lib/decks/deck-code-utils'
 import { LCB_IDS } from '@/lib/constants/game'
 import { builderSectionId, builderSections, contentTypeMessageKey, legacyTab } from '@/features/decks'
-import { buildDeckInsightData, buildDeckSaveRows, useDeckBuilderModel, useDeckBuilderState, type EditMode, type ForkMode } from '@/features/decks/hooks/useDeckBuilder'
+import { useDeckSave } from '@/features/decks/hooks/useDeckSave'
+import { buildDeckInsightData, useDeckBuilderModel, useDeckBuilderState, type EditMode, type ForkMode } from '@/features/decks/hooks/useDeckBuilder'
 import Dropdown from '@/components/ui/Dropdown'
 import Button from '@/components/ui/Button'
 import ConfirmModal from '@/components/ui/ConfirmModal'
@@ -52,10 +38,6 @@ import DeckInsights from '@/features/decks/components/DeckInsights'
 import DeckResourceSummary from '@/features/decks/components/DeckResourceSummary'
 import type { SupportedLang } from '@/lib/i18n/types'
 import type { EgoGiftNote } from '@/lib/types'
-
-
-// CONTENT_TYPES, ContentType, CONTENT_TYPE_COLORS → deck-tokens.ts에서 import
-
 
 interface Props {
   sinners: Sinner[]
@@ -81,25 +63,18 @@ export default function DeckBuilderClient({ sinners, identities, egos, skills, p
   const tTempSaves = useTranslations('planner.tempSaves')
   const detailT = useTranslations('decks.detail')
   const tCopy = useTranslations('planner.detail')
-  const router = useRouter()
-  // The editor state first (it cleans ?formation= from the address), then the tab, the saved drafts, and last what is derived from the state.
+
+  // Consume ?formation= before reading the tab and draft state.
   const builderState = useDeckBuilderState({ sinners, identities, egos, editMode, forkMode })
   const {
     deckSlots, setDeckSlots, egoSlots, setEgoSlots, formationOrder, setFormationOrder, title, setTitle, contentType, setContentType,
-    description, setDescription, gacksungSlots, upties, setUpties, skillDistribution, setSkillDistribution,
+    description, setDescription, upties, setUpties, skillDistribution, setSkillDistribution,
   } = builderState
   // ?tab= keeps the formation's inner tab; an old link to the note tab scrolls to the note section once.
   const [tabParam, setTab] = useQueryState('tab', parseAsString.withDefault('identity'))
   const { tab, scrollTo } = legacyTab(tabParam)
-  const [saving, setSaving] = useState(false)
-  const [pin, setPin] = useState('')
-  // undefined: the author did not touch the series picker, so the deck's series stays as it is
-  const [seriesChoice, setSeriesChoice] = useState<string | null | undefined>(undefined)
-  // toast는 Sonner가 글로벌로 처리 (showError from lib/toast)
   const [descPreview, setDescPreview] = useState(false)
   const [codeCopied, setCodeCopied] = useState(false)
-  const { status: authStatus } = useSession()
-  const [draftSlots, setDraftSlots] = useState<TempSlot<DeckDraft>[]>([])
   const reduceMotion = useReducedMotion()
   // The note editor is heavy: it loads when its section nears the screen, when the section bar is pressed, or when the deck already has a note.
   const [noteOpen, setNoteOpen] = useState(false)
@@ -107,10 +82,6 @@ export default function DeckBuilderClient({ sinners, identities, egos, skills, p
   const showNote = noteOpen || description.trim() !== ''
   // Once shown the editor stays: a note that is emptied (or an edit of a deck that had one) must not unmount it and lose what is typed next.
   useEffect(() => { if (description.trim() !== '') setNoteOpen(true) }, [description])
-
-  useEffect(() => {
-    setDraftSlots(loadDeckDraftSlots())
-  }, [])
 
   useEffect(() => {
     if (!scrollTo) return
@@ -127,11 +98,15 @@ export default function DeckBuilderClient({ sinners, identities, egos, skills, p
     return () => observer.disconnect()
   }, [showNote])
 
+  const model = useDeckBuilderModel({ sinners, identities, egos, skills, passives, state: builderState })
   const {
     skillsByIdentityId, passivesByIdentityId, deckKeywordCounts, effectiveMainKeywords, formationGiftKeywordCounts, allGiftKeywordCounts,
-    handleMainKeywordToggle, handleFormationToggle, identityCount, draftState,
-    applyDraft, applyImportedFormation, applyDecodedDeck,
-  } = useDeckBuilderModel({ sinners, identities, egos, skills, passives, state: builderState })
+    handleMainKeywordToggle, handleFormationToggle, identityCount, applyImportedFormation, applyDecodedDeck,
+  } = model
+  const {
+    authStatus, pin, setPin, setSeriesChoice, saving, handleSave,
+    autosave, draftSlots, handleSaveDraft, handleLoadDraft, handleDeleteDraft,
+  } = useDeckSave({ state: builderState, model, sinners, editMode })
 
   // Planner deck panels: keyword distribution, passives, attack types and sin resources.
   const deckInsights = useMemo(() => {
@@ -141,63 +116,6 @@ export default function DeckBuilderClient({ sinners, identities, egos, skills, p
     })
     return { ...insights, summary: <DeckResourceSummary resources={resources} /> }
   }, [deckSlots, egoSlots, formationOrder, locale, passivesByIdentityId, sinners, sinnerT, skillDistribution, skillsByIdentityId])
-
-  // A new guest deck takes a password, asked for when the browser's key is gone.
-  const needsPin = authStatus === 'unauthenticated' && !editMode
-
-  const handleSave = async () => {
-    if (pendingNoteUploads.size) { showError(noteUploadInProgressMessage(locale)); return }
-    if (!title.trim() || identityCount < 12 || !contentType) return
-    const pinProblem = needsPin ? guestPinProblem(pin, locale) : null
-    if (pinProblem) { showError(pinProblem); return }
-    setSaving(true)
-    const { identitySlots, egoRows } = buildDeckSaveRows({ sinners, deckSlots, gacksungSlots, upties, formationOrder, skillDistribution, egoSlots })
-    const url = editMode ? `/api/decks/${editMode.deckId}` : '/api/decks'
-    const method = editMode ? 'PATCH' : 'POST'
-    const signedIn = authStatus === 'authenticated'
-    try {
-      const res = await fetch(url, {
-        method,
-        headers: { 'Content-Type': 'application/json', ...guestHeaders(signedIn) },
-        body: JSON.stringify({ title, description, tags: editMode?.tags ?? [], main_keywords: effectiveMainKeywords, content_type: contentType, identitySlots, egoSlots: egoRows, ...(needsPin ? { pin } : {}), ...(seriesChoice !== undefined ? { series_id: seriesChoice } : {}) }),
-      })
-      if (res.ok) {
-        if (!signedIn) showSuccess(editMode ? getGuestCopy(locale).updated : getGuestCopy(locale).posted)
-        autosave.clear()
-        router.push(editMode ? `/decks/${editMode.deckId}` : '/decks', { locale: locale as SupportedLang })
-      } else {
-        const data = await res.json().catch(() => null)
-        const fallback = editMode ? builderT('errors.updateFailed') : builderT('errors.saveFailed')
-        // A server fault says nothing a visitor can act on; the translated line does.
-        showError(res.status >= 500 ? fallback : data?.error ?? fallback)
-      }
-    } catch {
-      showError(editMode ? builderT('errors.updateFailed') : builderT('errors.saveFailed'))
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  const handleSaveDraft = (slot: TempSlot<DeckDraft>) => {
-    if (pendingNoteUploads.size) { showError(noteUploadInProgressMessage(locale)); return }
-    const draft: DeckDraft = { ...draftState, savedAt: Date.now() }
-    const slots = saveTempSlot(DECK_DRAFTS_KEY, slot.slotNumber, draft, title.trim() || tTempSaves('untitledDeck'), isDeckDraft)
-    if (!slots) { showError(tTempSaves('saveFailed')); return }
-    setDraftSlots(slots)
-    showSuccess(tTempSaves(slot.draft ? 'overwritten' : 'savedToSlot', { slot: slot.slotNumber }))
-  }
-
-  const handleLoadDraft = (slot: TempSlot<DeckDraft>) => {
-    if (slot.draft && applyDraft(slot.draft.state)) showSuccess(tTempSaves('loadedFromSlot', { slot: slot.slotNumber }))
-  }
-  const autosave = useAutosaveDraft({
-    storageKey: autosaveKey('deck', editMode?.deckId), state: draftState, isState: isDeckDraft, ready: true, apply: applyDraft,
-    savedAt: editMode?.updatedAt ? Date.parse(editMode.updatedAt) : null,
-  })
-  const handleDeleteDraft = (slot: TempSlot<DeckDraft>) => {
-    setDraftSlots(deleteTempSlot(DECK_DRAFTS_KEY, slot.slotNumber, isDeckDraft))
-    showSuccess(tTempSaves('deletedFromSlot', { slot: slot.slotNumber }))
-  }
 
   // Import from one of my plans: asks first when a formation is already set.
   const tImport = useTranslations('planner.formationImport')

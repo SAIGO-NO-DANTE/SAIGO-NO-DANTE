@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/admin'
-import type { CollectionData, EGOInfo, SinnerInfo } from '@/lib/collection'
+import type { CollectionData, EGOInfo, SinnerInfo } from '@/lib/account/collection'
 import { CACHE_TAGS } from '@/lib/constants/cache-tags'
 
 /** Sinners, identities and E.G.O grouped by sinner for the collection board; shared by the page and /api/collection. */

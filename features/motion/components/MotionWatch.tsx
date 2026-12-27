@@ -12,7 +12,7 @@ import { readMotionVoiceLinks, useSkillMotion } from '@/features/motion/hooks/us
 import { defaultMotionState, findMotionSkill, isMotionEgo, toMotionParam as toParam, type MotionIdentity, type MotionSkill } from '@/features/motion/lib/catalog'
 import { QUERY_OPTIONS } from '@/lib/constants/query-options'
 import { useRouter } from '@/lib/i18n/navigation'
-import { showError } from '@/lib/toast'
+import { showError } from '@/lib/ui/toast'
 import MotionScenarios from './MotionScenarios'
 import MotionSkillStrip, { motionSkillIcon } from './MotionSkillStrip'
 import MotionStage, { MotionPendingStage, useCreditNotice } from './MotionStage'

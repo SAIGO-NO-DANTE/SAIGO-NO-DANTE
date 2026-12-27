@@ -6,8 +6,8 @@ import { findOrCreateSupabaseUser } from '@/lib/supabase/find-or-create-user'
 import { guestKeyHash } from '@/features/account/server'
 import { isGuestKey } from '@/features/account'
 import { CACHE_TAGS } from '@/lib/constants/cache-tags'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
-import { writeAuditLog } from '@/lib/audit'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
+import { writeAuditLog } from '@/lib/server/audit'
 
 /**
  * POST /api/guest/claim { key } — moves every deck and plan written with the guest key to the signed-in account.

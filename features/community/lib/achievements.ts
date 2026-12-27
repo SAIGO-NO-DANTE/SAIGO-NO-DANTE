@@ -1,5 +1,5 @@
 import type { ActivityKind } from './rules'
-import { EASTER_EGGS, type EasterEgg } from '@/lib/easter-eggs'
+import { EASTER_EGGS, type EasterEgg } from '@/lib/fun/easter-eggs'
 
 export type AchievementGlyph = Exclude<ActivityKind, 'contribution'> | 'points' | 'faust' | 'clock' | 'star' | 'konami' | 'lost' | 'egg'
 export type AchievementTier = 1 | 2 | 3

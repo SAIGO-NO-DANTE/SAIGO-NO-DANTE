@@ -1,7 +1,7 @@
-import { missingFormationCount } from '@/lib/collection'
+import { missingFormationCount } from '@/lib/account/collection'
 import { THEME_KEYWORDS } from '@/lib/constants/keywords'
 import { normalizePlannerListKeywords, type PlanSummary } from '@/lib/planner/strip-plan-for-list'
-import { parseSearchQuery, termMatchesAny } from '@/lib/utils/search'
+import { parseSearchQuery, termMatchesAny } from '@/lib/search/board-query'
 
 // A multiple of 6, so every page fills whole rows of the one-, two- and three-column grids.
 export const PLAN_LIST_PAGE_SIZE = 24

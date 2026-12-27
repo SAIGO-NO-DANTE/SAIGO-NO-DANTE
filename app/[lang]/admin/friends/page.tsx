@@ -8,7 +8,7 @@ import ConfirmModal from '@/components/ui/ConfirmModal'
 import SupportStrips from '@/features/friends/components/SupportStrips'
 import { useFriendCatalog } from '@/features/friends/hooks/useFriendBoard'
 import { WANT_LIMIT, type StoredSlot } from '@/features/friends'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 
 type Item = {
   id: string; kind: 'support' | 'want'; code: string; visibility: string; slots: StoredSlot[]; identityIds: string[]

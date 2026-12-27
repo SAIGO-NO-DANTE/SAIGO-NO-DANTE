@@ -9,7 +9,7 @@ import type { useIdentitySkillModel } from '@/features/catalog/hooks/useIdentity
 import { UPTIE_NUMERALS, UptieNumeral } from './UptieChanges'
 import IdentitySkillsTab from './IdentitySkillsTab'
 import IdentityPassivesTab from './IdentityPassivesTab'
-import { workbenchReveal, workbenchStaggerItem } from '@/lib/animations'
+import { workbenchReveal, workbenchStaggerItem } from '@/lib/ui/animations'
 import styles from '@/styles/components/SinnerDetail.module.css'
 
 type Props = {

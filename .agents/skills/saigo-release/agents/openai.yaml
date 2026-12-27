@@ -1,0 +1,4 @@
+interface:
+  display_name: "최애의 관리자 · 환경 설정과 배포 확인"
+  short_description: "환경 변수 누락과 배포 산출물, 운영 버전을 구분해 확인합니다"
+  default_prompt: "$saigo-release 운영 버전과 빌드에 필요한 환경 변수 이름을 확인해 줘."

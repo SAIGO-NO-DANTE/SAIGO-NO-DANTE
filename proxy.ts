@@ -1,14 +1,14 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 import { getToken, type JWT } from 'next-auth/jwt'
-import { checkRateLimit } from '@/lib/rate-limit'
-import { getClientIp } from '@/lib/request-meta'
+import { checkRateLimit } from '@/lib/server/rate-limit'
+import { getClientIp } from '@/lib/server/request-meta'
 import createMiddleware from 'next-intl/middleware'
 import { routing } from './lib/i18n/routing'
-import { isAllowedRequestOrigin } from './lib/request-origin'
+import { isAllowedRequestOrigin } from '@/lib/server/request-origin'
 import { PRIMARY_LOCALE } from './lib/seo/metadata'
 import { canonicalRedirectUrl } from './lib/seo/canonical-host'
-import { isMaintenanceOpen, type MaintenanceEntry } from './lib/maintenance'
+import { isMaintenanceOpen, type MaintenanceEntry } from './lib/navigation/maintenance'
 
 const intlMiddleware = createMiddleware(routing)
 

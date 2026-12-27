@@ -3,8 +3,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { guestKeyFrom, guestKeyHash, guestPinHash, type GuestPinKind } from '@/features/account/server'
 import { isGuestPin } from '@/features/account'
 import { FRIEND_CODE_RE } from '@/features/friends'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
-import { writeAuditLog } from '@/lib/audit'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
+import { writeAuditLog } from '@/lib/server/audit'
 import { isUuid } from '@/lib/utils/uuid'
 
 const refuse = (code: string, status: number) => NextResponse.json({ code }, { status })

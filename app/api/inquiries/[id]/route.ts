@@ -3,8 +3,8 @@ import { z } from 'zod'
 import { requireUser } from '@/lib/auth'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { findOrCreateSupabaseUser } from '@/lib/supabase/find-or-create-user'
-import { INQUIRY_FIELDS, sortMessages, statusAfterMessage, supportMessageSchema, type Inquiry } from '@/lib/support'
-import { checkRequestRateLimit, rateLimitResponse } from '@/lib/rate-limit'
+import { INQUIRY_FIELDS, sortMessages, statusAfterMessage, supportMessageSchema, type Inquiry } from '@/lib/community/support'
+import { checkRequestRateLimit, rateLimitResponse } from '@/lib/server/rate-limit'
 type Params = { params: Promise<{ id: string }> }
 async function ownThread({ params }: Params) {
   const auth = await requireUser()

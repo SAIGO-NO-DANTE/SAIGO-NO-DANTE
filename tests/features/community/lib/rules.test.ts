@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { communitySettingsSchema } from "@/features/community/lib/rules";
-import { inquiryAdminPatchSchema, inquirySchema } from "@/lib/support";
+import { inquiryAdminPatchSchema, inquirySchema } from "@/lib/community/support";
 
 it("only accepts the owner profile visibility setting", () => {
   for (const data of [

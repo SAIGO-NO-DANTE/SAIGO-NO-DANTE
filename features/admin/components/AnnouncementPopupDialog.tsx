@@ -7,7 +7,7 @@ import { Link } from '@/lib/i18n/navigation'
 import BaseModal from '@/components/ui/BaseModal'
 import Button, { buttonClass } from '@/components/ui/Button'
 import QuietImage from '@/components/ui/QuietImage'
-import { announcementDate, type AnnouncementPreview } from '@/lib/announcements'
+import { announcementDate, type AnnouncementPreview } from '@/lib/community/announcements'
 
 /** localStorage key holding the id of the last popup announcement the visitor closed. */
 const POPUP_SEEN_KEY = 'announcement-popup-seen'

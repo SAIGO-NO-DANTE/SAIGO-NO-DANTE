@@ -16,7 +16,7 @@ import { recoverGuestPost } from '@/features/account/hooks/useGuestPosts'
 import { useHtmlFlag } from '@/hooks/useHtmlFlag'
 import { getGuestCopy, guestPinProblem, guestRecoverMessage, isGuestPin } from '@/features/account'
 import { useRouter } from '@/lib/i18n/navigation'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import styles from './Friends.module.css'
 
 /** Writes or edits the viewer's post of one kind: their friend code, who may see it, and the identities. */

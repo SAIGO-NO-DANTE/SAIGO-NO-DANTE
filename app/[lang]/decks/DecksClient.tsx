@@ -13,7 +13,7 @@ import { type DeckSummary } from '@/components/cards/DeckCard'
 import { useKeywordData } from '@/components/providers/KeywordProvider'
 import { FacetPickerModal, FacetSections, type FacetKind } from '@/features/community/components/FacetPicker'
 import { useBoardFacets } from '@/features/community/hooks/useBoardFacets'
-import { getActiveTerm } from '@/lib/utils/search'
+import { getActiveTerm } from '@/lib/search/board-query'
 import DeckListFilters from '@/features/decks/components/DeckListFilters'
 import { BoardResults, BrowseBar } from '@/features/community/components/Browse'
 import type { RowPost } from '@/features/community/components/BoardParts'
@@ -22,7 +22,7 @@ import { useDeckCollectionFilter } from '@/features/decks/hooks/useDeckCollectio
 import { useBoardSuggest } from '@/features/decks/hooks/useBoardSuggest'
 import { DECK_LIST_PAGE_SIZE as PAGE_SIZE, deriveDeckListData, filterDeckList, mapDeck, mergeDeckRows, normalizeSortKey, useDeckListFilters, type DeckSortKey as SortKey } from '@/features/decks/hooks/useDeckListFilters'
 import { useLocale, useTranslations } from 'next-intl'
-import { showError } from '@/lib/toast'
+import { showError } from '@/lib/ui/toast'
 import { useRoutePrefetch } from '@/hooks/useRoutePrefetch'
 
 interface DecksClientProps {

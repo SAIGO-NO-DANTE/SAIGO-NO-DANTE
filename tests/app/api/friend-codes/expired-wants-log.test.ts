@@ -5,7 +5,7 @@ import { fakeDb, type Query, type Reply } from '../../../helpers/fake-db'
 const state = vi.hoisted(() => ({ reply: (() => undefined) as (query: Query) => Reply | undefined, calls: [] as Query[], afterTasks: [] as (() => unknown)[] }))
 
 vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: (task: () => unknown) => { state.afterTasks.push(task) } }))
-vi.mock('@/lib/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => NextResponse.json({ error: 'slow' }, { status: 429 }) }))
+vi.mock('@/lib/server/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => NextResponse.json({ error: 'slow' }, { status: 429 }) }))
 vi.mock('@/features/account/server', () => ({ authorRateKey: () => null, guestPinOf: () => null, resolveAuthor: async () => ({}) }))
 vi.mock('@/features/friends/server', () => ({
   friendAuthorColumns: '', isAuthorOf: () => false, isBlocked: async () => false, ownerFilter: () => ({ column: 'c', value: 'v' }), viewerOf: async () => null,

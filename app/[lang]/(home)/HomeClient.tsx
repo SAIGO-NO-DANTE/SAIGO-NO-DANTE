@@ -15,7 +15,7 @@ import AdSlot from '@/components/ads/AdSlot'
 import DanteLogo from '@/components/brand/DanteLogo'
 import { SinnerRosterIcon, DeckBoardIcon, MirrorDungeonIcon } from '@/components/brand/icons'
 import AnnouncementBanner from '@/app/[lang]/(home)/_components/AnnouncementBanner'
-import type { AnnouncementPreview } from '@/lib/announcements'
+import type { AnnouncementPreview } from '@/lib/community/announcements'
 import ScrollAnimations from '@/app/[lang]/(home)/_components/ScrollAnimations'
 import {
   type IdentityWithSinner,

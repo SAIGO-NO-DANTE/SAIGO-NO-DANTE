@@ -26,7 +26,7 @@ import { descriptionTexts } from '@/lib/keywords/own-keywords'
 import { useTranslations, useLocale } from 'next-intl'
 import type { SupportedLang } from '@/lib/i18n/types'
 import { getLocalizedName } from '@/lib/i18n/localize'
-import { staggerContainer, workbenchReveal, workbenchStaggerItem } from '@/lib/animations'
+import { staggerContainer, workbenchReveal, workbenchStaggerItem } from '@/lib/ui/animations'
 import styles from '@/styles/components/SinnerDetail.module.css'
 import AdSlot from '@/components/ads/AdSlot'
 

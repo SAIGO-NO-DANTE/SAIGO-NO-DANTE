@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import DeckCard, { DeckSummary } from '@/components/cards/DeckCard'
-import SearchBox from '@/components/ui/SearchBox'
+import SearchBox from '@/components/search/SearchBox'
 import { NoteCardPreview } from '@/features/notes/components/NoteChips'
 import { useBoardSuggest } from '../hooks/useBoardSuggest'
 const PAGE_SIZE = 12

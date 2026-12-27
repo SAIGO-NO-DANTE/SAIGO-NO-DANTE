@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { PlanSummary } from '@/components/cards/PlanCard'
-import { showError } from '@/lib/toast'
+import { showError } from '@/lib/ui/toast'
 
 function mergePlanRows(existing: PlanSummary[], incoming: PlanSummary[]) {
   const byId = new Map<string, PlanSummary>()

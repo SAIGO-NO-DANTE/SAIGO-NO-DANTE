@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 
 /** The plan detail page's view count (once per plan and browser session), the vote and the share button. */
 export function usePlanDetailReactions({ planId, planTitle, initialVoteCount, session }: { planId: string; planTitle: string; initialVoteCount: number; session: unknown }) {

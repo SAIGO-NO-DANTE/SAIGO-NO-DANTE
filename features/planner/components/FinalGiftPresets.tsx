@@ -6,7 +6,7 @@ import { useSession } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { Bookmark, Check, ChevronDown, FolderOpen, Pencil, Plus, Save, Trash2, X } from 'lucide-react'
 import ConfirmModal from '@/components/ui/ConfirmModal'
-import { showError, showSuccess } from '@/lib/toast'
+import { showError, showSuccess } from '@/lib/ui/toast'
 import { formatShortDateTime } from '@/lib/utils/format-date'
 import {
   GUEST_SLOTS, MAX_PRESET_NAME, PRESET_COOKIE, USER_SLOTS,

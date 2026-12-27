@@ -6,7 +6,7 @@ const state = vi.hoisted(() => ({ reply: (() => undefined) as (query: Query) => 
 vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: (task: () => unknown) => { state.afterTasks.push(task) } }))
 vi.mock('@/lib/auth', () => ({ requireUser: async () => ({ error: false, session: { user: { email: 'a@b.c' } } }) }))
 vi.mock('@/lib/supabase/find-or-create-user', () => ({ findOrCreateSupabaseUser: async () => 'u1' }))
-vi.mock('@/lib/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => new Response(null, { status: 429 }) }))
+vi.mock('@/lib/server/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => new Response(null, { status: 429 }) }))
 vi.mock('@/features/assist', () => ({ parseAssistReport: () => ({ session: 's', build: null, counts: {}, corrections: [] }) }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => fakeDb(query => state.reply(query), state.calls) }))
 

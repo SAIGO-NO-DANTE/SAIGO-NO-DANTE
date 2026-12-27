@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { boardEntries, boardSuggestions } from '@/features/decks/lib/board-suggest'
 import type { IdentityNameEntry } from '@/features/decks/lib/filter-params'
-import { getActiveTerm } from '@/lib/utils/search'
+import { getActiveTerm } from '@/lib/search/board-query'
 
 const identity = (id: string, sinner_id: string, name_kr: string, over: Partial<IdentityNameEntry> = {}) =>
   ({ id, name: name_kr, name_kr, sinner_id, folder_name: null, game_id: null, rarity: 1, ...over }) as IdentityNameEntry

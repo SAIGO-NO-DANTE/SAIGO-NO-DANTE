@@ -4,7 +4,7 @@ import { memo, useState, useMemo, useEffect, useCallback, startTransition } from
 import { useTranslations } from 'next-intl'
 import { useQueryState, parseAsString } from 'nuqs'
 import ScrollReveal from '@/features/mirror-dungeon/components/ScrollReveal'
-import { fadeInUp } from '@/lib/animations'
+import { fadeInUp } from '@/lib/ui/animations'
 import dynamic from 'next/dynamic'
 import { useRoutePrefetch } from '@/hooks/useRoutePrefetch'
 import { translations } from '@/lib/i18n/translations'

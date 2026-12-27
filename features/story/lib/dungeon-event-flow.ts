@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
-import type { DungeonEvent, DungeonEventGift, DungeonEventResult, StorySubchapter, Texts } from '@/lib/story-map'
+import { pickText, storyAssetUrl, type DungeonEvent, type DungeonEventGift, type DungeonEventResult, type StorySubchapter } from './map'
+import type { SupportedLang as Lang } from '@/lib/i18n/types'
 import { getGameUiAsset } from '@/lib/utils/game-ui'
 
 // The game's event window sprites (BattleUI_Choice atlases, read off ChoiceEventController in the client): monitor
@@ -13,12 +14,6 @@ export const nine = (k: string, slice: string, width: string): CSSProperties => 
 export const SIN_ICON: Record<string, string> = {
   CRIMSON: 'sin-crimson', SCARLET: 'sin-scarlet', AMBER: 'sin-amber', SHAMROCK: 'sin-shamrock', AZURE: 'sin-azure', INDIGO: 'sin-indigo', VIOLET: 'sin-violet',
 }
-
-export type Lang = 'ko' | 'en' | 'ja'
-// lib/story-map's server helpers stay out of this client file
-export const pickText = (t: Texts | null | undefined, lang: Lang) => t?.[lang] ?? t?.ko ?? t?.en ?? ''
-// next/image (the gift card) allows the storage host only; the local data server (dev) is made a same-site path
-const local = (url: string) => url.replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/, '')
 
 // The game's words: 선택지 / 결과, 다음으로, 판정 성공 / 실패, 성공 값 (BattleUIText), 선택한 인격 (ChoiceEventTarget
 // ChosenPersonality, for the {0} sinner of a check text); the rest are the site's labels.
@@ -96,7 +91,7 @@ export const lockGifts = (lock?: string) => (lock && /EgoGift/.test(lock) ? [...
 export const giftArt = (id: string, g: DungeonEventGift, base: string, lang: Lang) => ({
   // no TIER_n tag in the game data (8장 items): no grade mark (GiftGrade shows I for a null grade)
   name: pickText(g.name, lang), grade: g.grade ?? '', keyword: g.keyword ? GIFT_KEYWORD[g.keyword] ?? null : null,
-  image_url: local(`${base}/gift/${id}.webp`),
+  image_url: storyAssetUrl(`${base}/gift/${id}.webp`),
 })
 
 /** What an option can lead to, for the icons at its bar's end: the gifts it gives (not destroys), a battle, a check's sins. */

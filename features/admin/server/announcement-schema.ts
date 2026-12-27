@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { announcementCover, announcementText, validAnnouncementDocument, type RichNode } from '@/lib/announcements'
+import { announcementCover, announcementText, validAnnouncementDocument, type RichNode } from '@/lib/community/announcements'
 
 // Request validation lives apart from lib/announcements so the public announcement body does not ship zod.
 const announcementDocumentSchema = z

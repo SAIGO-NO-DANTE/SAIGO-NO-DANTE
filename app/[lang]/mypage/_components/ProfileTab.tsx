@@ -3,7 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { showSuccess, showError } from "@/lib/toast";
+import { showSuccess, showError } from "@/lib/ui/toast";
 import AvatarPicker from "@/features/account/components/AvatarPicker";
 import { DEFAULT_AVATAR_URL } from "@/lib/constants/game";
 import { getCommunityCopy } from "@/features/community";

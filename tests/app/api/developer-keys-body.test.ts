@@ -5,7 +5,7 @@ const calls: Query[] = []
 
 vi.mock('@/lib/auth', () => ({ requireActiveUser: async () => ({ error: false, session: { user: { email: 'a@b.c', name: 'a', image: null } } }) }))
 vi.mock('@/lib/supabase/find-or-create-user', () => ({ findOrCreateSupabaseUser: async () => 'u1' }))
-vi.mock('@/lib/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => new Response(null, { status: 429 }) }))
+vi.mock('@/lib/server/rate-limit', () => ({ checkRequestRateLimit: () => ({ allowed: true }), rateLimitResponse: () => new Response(null, { status: 429 }) }))
 vi.mock('@/features/account/server', () => ({ createApiKey: () => ({ key: 'k-secret', prefix: 'k', hash: 'h' }) }))
 vi.mock('@/lib/supabase/admin', () => ({ createAdminClient: () => fakeDb(() => undefined, calls) }))
 

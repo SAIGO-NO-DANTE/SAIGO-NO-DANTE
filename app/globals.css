@@ -326,7 +326,7 @@ html[data-query-pending] [data-static-query-fallback] { display: contents; }
   border-color: var(--border-control);
 }
 
-/* motion kit: one set of curves and durations for the whole site (DESIGN.md 움직임). Springs live in lib/animations.ts. */
+/* motion kit: one set of curves and durations for the whole site (DESIGN.md 움직임). Springs live in lib/ui/animations.ts. */
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
